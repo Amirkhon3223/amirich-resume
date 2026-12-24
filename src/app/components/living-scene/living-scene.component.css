@@ -1,0 +1,50 @@
+:host {
+  @apply block overflow-hidden;
+}
+
+.image {
+  @apply absolute bottom-0 w-auto;
+  height: min(72%, 45vw);
+  right: 11vw;
+  filter: grayscale(1) brightness(0.8);
+}
+
+.is-lit {
+  filter: none;
+}
+
+.is-screen {
+  @apply rounded-lg object-cover object-top;
+  top: 24%;
+  right: 7vw;
+  width: 40vw;
+  height: 25vw;
+  filter: none;
+}
+
+.can-grab {
+  @apply cursor-grab active:cursor-grabbing;
+  touch-action: none;
+}
+
+.canvas {
+  @apply absolute inset-0 h-full w-full;
+}
+
+.is-hidden {
+  @apply opacity-0;
+}
+
+@media (max-width: 1099px) {
+  .image {
+    height: 84%;
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .is-screen {
+    top: 12%;
+    width: 60vw;
+    height: 37.5vw;
+  }
+}

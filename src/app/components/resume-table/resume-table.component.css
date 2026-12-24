@@ -1,0 +1,44 @@
+:host {
+  @apply block;
+}
+
+.row {
+  @apply grid gap-x-6;
+  grid-template-columns: 6.5rem 1fr;
+}
+
+.label,
+.details {
+  @apply text-[0.9375rem] leading-6 transition-colors duration-300;
+  color: var(--row-tone);
+}
+
+.headline {
+  @apply font-medium leading-6;
+}
+
+.group {
+  @apply mr-1.5 font-medium text-steel;
+}
+
+.action {
+  @apply mt-1 font-medium leading-6 text-signal;
+}
+
+@media (max-width: 1099px) {
+  .row {
+    @apply gap-y-1;
+    grid-template-columns: 1fr;
+  }
+
+  .headline {
+    @apply text-lg;
+  }
+}
+
+@media print {
+  .action,
+  .group {
+    @apply text-black;
+  }
+}

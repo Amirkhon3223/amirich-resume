@@ -1,0 +1,15 @@
+<app-stage-layout [cue]="cue()" [isLit]="isLit()" [image]="portrait">
+  <header>
+    <h1 class="name">Amirich Isomadinov</h1>
+    <p class="role">Software engineer in New York</p>
+  </header>
+
+  <app-resume-table [(cue)]="cue" (pointerleave)="cue.set('portrait')" />
+
+  <div class="actions">
+    <button type="button" class="action" (click)="print()">Save as PDF</button>
+    <button type="button" class="action" (click)="toggleLight()">
+      <span class="key" aria-hidden="true">Esc</span>{{ isLit() ? 'Turn off the light' : 'Turn on the light' }}
+    </button>
+  </div>
+</app-stage-layout>

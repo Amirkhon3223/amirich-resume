@@ -1,0 +1,36 @@
+.name {
+  @apply text-[1.75rem] font-semibold leading-tight;
+  font-stretch: 120%;
+}
+
+.role {
+  @apply mt-1 text-steel;
+}
+
+.actions {
+  @apply flex flex-wrap gap-x-7;
+}
+
+.action {
+  @apply flex h-11 items-center gap-2.5 text-[0.9375rem] underline decoration-steel/60 decoration-1 underline-offset-4 hover:decoration-frost;
+}
+
+.key {
+  @apply rounded-md border border-steel/60 px-1.5 text-sm leading-6;
+}
+
+@media (hover: none) {
+  .key {
+    @apply hidden;
+  }
+}
+
+@media print {
+  .actions {
+    @apply hidden;
+  }
+
+  .role {
+    @apply text-black;
+  }
+}

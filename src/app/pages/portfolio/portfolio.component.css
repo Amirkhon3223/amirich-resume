@@ -1,0 +1,42 @@
+.back {
+  @apply inline-flex h-11 items-center gap-2.5 rounded-md bg-frost px-4 font-medium text-ink transition-colors hover:bg-signal;
+}
+
+.title {
+  @apply mt-6 text-[1.75rem] font-semibold leading-tight;
+  font-stretch: 120%;
+}
+
+.heading {
+  @apply flex flex-wrap items-baseline justify-between gap-x-6;
+}
+
+.site {
+  @apply text-[0.9375rem] text-signal;
+}
+
+.description,
+.stack {
+  @apply text-[0.9375rem] leading-6 transition-colors duration-300;
+  color: var(--row-tone);
+}
+
+@media (max-width: 1099px) {
+  .back {
+    @apply fixed left-4 top-4 z-20;
+  }
+
+  .title {
+    @apply mt-0;
+  }
+}
+
+@media print {
+  .back {
+    @apply hidden;
+  }
+
+  .site {
+    @apply text-black;
+  }
+}
