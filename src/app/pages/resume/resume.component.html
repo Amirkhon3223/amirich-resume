@@ -1,7 +1,7 @@
 <app-stage-layout [cue]="cue()" [isLit]="isLit()" [image]="portrait">
   <header>
     <h1 class="name">Amirich Isomadinov</h1>
-    <p class="role">Software engineer in New York</p>
+    <p class="role">{{ role }}, <strong class="whitespace-nowrap font-medium text-signal">open to offers</strong></p>
   </header>
 
   <app-resume-table [(cue)]="cue" (pointerleave)="cue.set('portrait')" />
