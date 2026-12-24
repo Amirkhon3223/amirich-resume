@@ -4,6 +4,7 @@ import { Mesh } from '../../gl/mesh';
 import { Program } from '../../gl/program';
 import { box, createSolid, lathe } from '../../gl/solid';
 import { Texture } from '../../gl/texture';
+import { Veil } from '../../gl/veil';
 import { CityCamera } from './city-camera';
 import { FACADE, StorefrontPlaces, planCity } from './city-plan';
 import type { StorefrontPlaceInterface } from './city-plan';
@@ -109,6 +110,7 @@ export class CityAct implements SceneActInterface {
   private readonly cities: readonly CityModelInterface[];
   private readonly atlases = new Map<StorefrontPlaceInterface, Texture>();
   private readonly camera = new CityCamera();
+  private readonly veil: Veil;
 
   private visited?: StorefrontPlaceInterface;
 
@@ -119,6 +121,7 @@ export class CityAct implements SceneActInterface {
     this.towerProgram = new Program(gl, TOWER_VERTEX, TOWER_FRAGMENT);
     this.ground = new Mesh(gl, gl.TRIANGLE_STRIP, [Mesh.corners]);
     this.shop = createShop(gl);
+    this.veil = new Veil(gl);
     this.tower = createTower(gl);
     this.cities = [
       { name: 'newYork', buildings: createBuildings(gl, 'newYork'), stand: 1 },
@@ -126,8 +129,9 @@ export class CityAct implements SceneActInterface {
     ];
   }
 
-  public draw({ uniforms, detail = '', turn, time, age, seconds, isStill }: SceneFrameInterface): void {
+  public draw(frame: SceneFrameInterface): void {
     const { gl } = this;
+    const { uniforms, detail = '', turn, time, age, seconds, isStill } = frame;
     const goal = StorefrontPlaces[detail];
     this.visited = goal ?? this.visited;
     this.paintAtlases(goal, age);
@@ -164,6 +168,7 @@ export class CityAct implements SceneActInterface {
       });
     this.drawShops(city, 0);
     gl.disable(gl.DEPTH_TEST);
+    this.veil.draw(frame, Math.min(this.camera.zoom * 3, 1));
   }
 
   private drawShops(city: UniformsType, uMirror: number): void {
