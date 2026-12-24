@@ -6,7 +6,7 @@ import type {
 } from '../interfaces/scene/scene.interfaces';
 import type { SceneActType, SceneCueType } from '../interfaces/scene/scene.type';
 import { CameraAct } from './acts/camera.act';
-import { CityAct } from './acts/city.act';
+import { CityAct } from './acts/city/city.act';
 import { ContributionsAct } from './acts/contributions.act';
 import { DeskAct } from './acts/desk.act';
 import { EmblemAct } from './acts/emblem.act';

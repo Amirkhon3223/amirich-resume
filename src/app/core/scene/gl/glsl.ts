@@ -42,11 +42,11 @@ vec3 turned(vec3 point, vec2 turn) {
 vec4 shoot(vec3 point, vec3 aim, vec2 turn, float range, float focal) {
   vec3 seen = turned(point - aim, turn);
   float depth = range - seen.z;
-  vec2 pixel = uCenter + vec2(seen.x, -seen.y) * uScale * focal / max(depth, 0.0001);
-  vec2 clip = vec2(pixel.x / uViewport.x * 2.0 - 1.0, 1.0 - pixel.y / uViewport.y * 2.0);
+  vec2 middle = (uCenter / uViewport * 2.0 - 1.0) * vec2(1.0, -1.0);
+  vec2 place = middle * depth + seen.xy * uScale * focal * 2.0 / uViewport;
   float near = range * 0.12;
   float far = range + 9.0;
-  return vec4(clip * depth, ((far + near) * depth - 2.0 * far * near) / (far - near), depth);
+  return vec4(place, ((far + near) * depth - 2.0 * far * near) / (far - near), depth);
 }
 
 vec2 rolled(vec2 point, float angle) {
