@@ -1,0 +1,4 @@
+<main>
+  <app-resume-sheet #sheet />
+</main>
+<app-resume-bar [depth]="sheet.commonDepth()" (depthChange)="sheet.showAll($event)" />

@@ -1,0 +1,19 @@
+<div class="time" role="group" aria-labelledby="time-label">
+  <p id="time-label" class="question">I have</p>
+  @for (option of depths; track option.depth) {
+    <button
+      type="button"
+      class="option"
+      [class.option--chosen]="option.depth === depth()"
+      [attr.aria-pressed]="option.depth === depth()"
+      (click)="depthChange.emit(option.depth)"
+    >
+      {{ option.label }}
+    </button>
+  }
+</div>
+
+<nav class="links" aria-label="More">
+  <button type="button" class="link" (click)="print()">Save as PDF</button>
+  <a class="link" routerLink="/portfolio">Portfolio</a>
+</nav>

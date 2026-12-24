@@ -12,11 +12,7 @@
   <p class="text">{{ caption().text }}</p>
 </div>
 
-<nav class="contacts" aria-label="Contacts">
-  @for (contact of contacts; track contact.href) {
-    <app-external-link [href]="contact.href">{{ contact.label }}</app-external-link>
-  }
-</nav>
+<a class="back" routerLink="/">Resume</a>
 
 <app-room-plan class="plan" />
 

@@ -1,17 +1,9 @@
-<app-wall [index]="0">
-  <app-intro-wall />
-</app-wall>
-
 @for (work of works; track work.href; let i = $index) {
-  <app-wall [index]="i + 1">
-    <app-work-wall [index]="i + 1" [work]="work" />
+  <app-wall [index]="i">
+    <app-work-wall [index]="i" [work]="work" />
   </app-wall>
 }
 
-<app-wall [index]="works.length + 1">
+<app-wall [index]="works.length">
   <app-archive-wall />
-</app-wall>
-
-<app-wall [index]="works.length + 2">
-  <app-about-wall />
 </app-wall>

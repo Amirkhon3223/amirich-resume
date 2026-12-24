@@ -14,7 +14,7 @@ module.exports = {
         signal: '#ff5a36',
       },
       fontFamily: {
-        sans: ['"Hanken Grotesk Variable"', 'system-ui', 'sans-serif'],
+        sans: ['"Hanken Grotesk"', '"Hanken Fallback"', 'system-ui', 'sans-serif'],
       },
     },
   },

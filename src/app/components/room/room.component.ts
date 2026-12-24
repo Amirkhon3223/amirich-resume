@@ -9,9 +9,7 @@ import {
 import { RoomConfig } from '../../core/config/room.config';
 import { Works } from '../../core/data/projects.data';
 import { RoomCameraService } from '../../core/services/room-camera.service';
-import { AboutWallComponent } from '../walls/about-wall/about-wall.component';
 import { ArchiveWallComponent } from '../walls/archive-wall/archive-wall.component';
-import { IntroWallComponent } from '../walls/intro-wall/intro-wall.component';
 import { WallComponent } from '../walls/wall/wall.component';
 import { WorkWallComponent } from '../walls/work-wall/work-wall.component';
 
@@ -24,7 +22,7 @@ const WHEEL_PAUSE_MS = 650;
 @Component({
   selector: 'app-room',
   standalone: true,
-  imports: [AboutWallComponent, ArchiveWallComponent, IntroWallComponent, WallComponent, WorkWallComponent],
+  imports: [ArchiveWallComponent, WallComponent, WorkWallComponent],
   templateUrl: './room.component.html',
   styleUrl: './room.component.css',
   host: {

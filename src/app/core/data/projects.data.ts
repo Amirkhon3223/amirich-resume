@@ -1,10 +1,18 @@
 import type { ProjectInterface, WorkInterface } from '../interfaces/project/project.interfaces';
 
+export const WorkLinks = {
+  lexFlow: 'https://lex-flow.com/',
+  centralParkTours: 'https://centralparkcitytours.com/',
+  nyieb: 'https://nyieb.edu/',
+  meridian: 'https://meridianmoving.ca/',
+  oogwayComics: 'https://oogwaycomics.com/',
+} as const;
+
 export const Works: readonly WorkInterface[] = [
   {
     title: 'LexFlow',
     description: 'Practice management for solo attorneys, a product of Amirich LLC',
-    href: 'https://lex-flow.com/',
+    href: WorkLinks.lexFlow,
     image: '/assets/images/work/lexflow',
     tone: '#f6f6f9',
     stack: 'Web app, AI',
@@ -12,7 +20,7 @@ export const Works: readonly WorkInterface[] = [
   {
     title: 'Central Park City Tours',
     description: 'Carriage and bike tours with booking, Stripe payments and an admin panel',
-    href: 'https://centralparkcitytours.com/',
+    href: WorkLinks.centralParkTours,
     image: '/assets/images/work/central-park-tours',
     tone: '#333028',
     stack: 'React, Go, SQLite',
@@ -20,7 +28,7 @@ export const Works: readonly WorkInterface[] = [
   {
     title: 'NYIEB',
     description: 'English and business school near Penn Station, with online applications',
-    href: 'https://nyieb.edu/',
+    href: WorkLinks.nyieb,
     image: '/assets/images/work/nyieb',
     tone: '#8a8e8a',
     stack: 'React, TypeScript, Node.js',
@@ -28,7 +36,7 @@ export const Works: readonly WorkInterface[] = [
   {
     title: 'Meridian Moving',
     description: 'Movers in the Toronto area. Ten languages, and quotes land in the CRM',
-    href: 'https://meridianmoving.ca/',
+    href: WorkLinks.meridian,
     image: '/assets/images/work/meridian',
     tone: '#9ea2b4',
     stack: 'React, i18next',
@@ -68,7 +76,7 @@ export const MoreProjects: readonly ProjectInterface[] = [
   {
     title: 'Oogway Comics',
     description: 'Tajikistan’s first independent comic publishing house',
-    href: 'https://oogwaycomics.com/',
+    href: WorkLinks.oogwayComics,
   },
   {
     title: 'Prime Drive Auto Body',

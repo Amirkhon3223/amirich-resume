@@ -29,6 +29,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "hanken-grotesk-latin-wght-normal.woff2",
+                "input": "node_modules/@fontsource-variable/hanken-grotesk/files",
+                "output": "fonts"
               }
             ],
             "styles": [
