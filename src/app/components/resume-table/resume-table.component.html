@@ -2,10 +2,10 @@
   <section
     #row
     class="row"
-    [class.is-active]="shape() === entry.shape"
-    (pointerenter)="shape.set(entry.shape)"
-    (focusin)="shape.set(entry.shape)"
-    (click)="shape.set(entry.shape)"
+    [class.is-active]="act() === entry.act"
+    (pointerenter)="act.set(entry.act)"
+    (focusin)="act.set(entry.act)"
+    (click)="act.set(entry.act)"
   >
     <h2 class="label">{{ entry.label }}</h2>
     <div>

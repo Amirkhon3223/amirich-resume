@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { RouterLink } from '@angular/router';
 import { LivingSceneComponent } from '../../components/living-scene/living-scene.component';
 import { ResumeTableComponent } from '../../components/resume-table/resume-table.component';
-import type { SceneShapeType } from '../../core/interfaces/scene/scene.type';
+import type { SceneActType } from '../../core/interfaces/scene/scene.type';
 import { PageMetaService } from '../../core/services/page-meta.service';
 
 @Component({
@@ -16,7 +16,7 @@ import { PageMetaService } from '../../core/services/page-meta.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResumeComponent {
-  protected readonly shape = signal<SceneShapeType>('portrait');
+  protected readonly act = signal<SceneActType>('portrait');
   protected readonly isLit = signal(false);
 
   private readonly document = inject(DOCUMENT);

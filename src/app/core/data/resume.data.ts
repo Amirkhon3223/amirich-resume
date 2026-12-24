@@ -11,7 +11,7 @@ const NASA_TEAM_ANCHOR = '#hds-sidebar-nav-10:~:text=Oogway%20Comics%20used%20NA
 export const ResumeEntries: readonly ResumeEntryInterface[] = [
   {
     label: 'Award',
-    shape: 'planet',
+    act: 'planet',
     headline: [{ text: 'NASA Space Apps Challenge 2023, Global Winner' }],
     details: [
       { text: 'Art & Technology Award with team ' },
@@ -22,7 +22,7 @@ export const ResumeEntries: readonly ResumeEntryInterface[] = [
   },
   {
     label: 'Experience',
-    shape: 'seven',
+    act: 'screens',
     headline: [{ text: 'Seven years of building web applications' }],
     details: [
       { text: 'CRM and ERP systems, booking flows, high-load platforms, admin panels for food delivery, CRM for pharmacies and restaurants.' },
@@ -30,7 +30,7 @@ export const ResumeEntries: readonly ResumeEntryInterface[] = [
   },
   {
     label: 'Company',
-    shape: 'letter',
+    act: 'emblem',
     headline: [{ text: 'Owner of ' }, { text: company.label, href: company.href }],
     details: [
       { text: 'A product company. Our ' },
@@ -40,7 +40,7 @@ export const ResumeEntries: readonly ResumeEntryInterface[] = [
   },
   {
     label: 'Clients',
-    shape: 'window',
+    act: 'city',
     headline: [{ text: 'New York, Pennsylvania and Toronto' }],
     details: [
       { text: 'Central Park City Tours', href: WorkLinks.centralParkTours },
@@ -55,23 +55,23 @@ export const ResumeEntries: readonly ResumeEntryInterface[] = [
   },
   {
     label: 'Skills',
-    shape: 'code',
+    act: 'tools',
     headline: [{ text: 'Angular, React, TypeScript, Go' }],
     details: [{ text: 'RxJS, NgRx, Redux, Tailwind, Node.js, Python, REST, GraphQL, Docker, CI/CD.' }],
   },
   {
     label: 'Languages',
-    shape: 'bubble',
+    act: 'greetings',
     headline: [{ text: 'English, Russian, Tajik' }],
   },
   {
     label: 'Open to',
-    shape: 'check',
+    act: 'door',
     headline: [{ text: 'Remote, full-time or contract work' }],
   },
   {
     label: 'Contact',
-    shape: 'at',
+    act: 'plane',
     headline: Object.values(contacts).flatMap((contact, index) => [
       ...(index ? [{ text: ', ' }] : []),
       { text: contact.label, href: contact.href },

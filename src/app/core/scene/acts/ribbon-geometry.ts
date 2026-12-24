@@ -1,10 +1,8 @@
-import { RIBBON_COUNT, RIBBON_POINTS } from './scene-shapes';
+export const RIBBON_POINTS = 210;
 
 const SIDES = 20;
 const CAP_RINGS = 6;
 const RINGS = RIBBON_POINTS + CAP_RINGS * 2;
-const FLOATS_PER_VERTEX = 6;
-const RADIUS = 0.17;
 
 const ringShape = Array.from({ length: SIDES }, (_, side) => {
   const angle = (side / SIDES) * Math.PI * 2;
@@ -16,44 +14,23 @@ const capShape = Array.from({ length: CAP_RINGS }, (_, ring) => {
   return [Math.sin(angle), Math.cos(angle)] as const;
 });
 
-export class RibbonMesh {
-  public readonly vertices = new Float32Array(RIBBON_COUNT * RINGS * SIDES * FLOATS_PER_VERTEX);
-  public readonly indices = RibbonMesh.createIndices();
+export class RibbonGeometry {
+  public readonly positions = new Float32Array(RINGS * SIDES * 3);
+  public readonly normals = new Float32Array(RINGS * SIDES * 3);
+  public readonly indices = RibbonGeometry.createIndices();
 
   private offset = 0;
+  private radius = 0;
 
-  public update(points: Float32Array): void {
+  public update(points: Float32Array, radius: number): void {
     this.offset = 0;
-
-    for (let ribbon = 0; ribbon < RIBBON_COUNT; ribbon++) {
-      this.addRibbon(points, ribbon * RIBBON_POINTS);
-    }
-  }
-
-  private static createIndices(): Uint16Array {
-    const indices: number[] = [];
-
-    for (let ribbon = 0; ribbon < RIBBON_COUNT; ribbon++) {
-      for (let ring = 0; ring < RINGS - 1; ring++) {
-        for (let side = 0; side < SIDES; side++) {
-          const start = (ribbon * RINGS + ring) * SIDES;
-          const nextSide = (side + 1) % SIDES;
-          const [a, b, c, d] = [start + side, start + nextSide, start + SIDES + side, start + SIDES + nextSide];
-          indices.push(a, c, b, b, c, d);
-        }
-      }
-    }
-
-    return new Uint16Array(indices);
-  }
-
-  private addRibbon(points: Float32Array, first: number): void {
+    this.radius = radius;
     let [nx, ny, nz] = [0, 0, 1];
 
     for (let index = 0; index < RIBBON_POINTS; index++) {
-      const at = (first + index) * 3;
-      const before = (first + Math.max(index - 1, 0)) * 3;
-      const after = (first + Math.min(index + 1, RIBBON_POINTS - 1)) * 3;
+      const at = index * 3;
+      const before = Math.max(index - 1, 0) * 3;
+      const after = Math.min(index + 1, RIBBON_POINTS - 1) * 3;
 
       let tx = points[after] - points[before];
       let ty = points[after + 1] - points[before + 1];
@@ -95,6 +72,21 @@ export class RibbonMesh {
     }
   }
 
+  private static createIndices(): Uint16Array {
+    const indices: number[] = [];
+
+    for (let ring = 0; ring < RINGS - 1; ring++) {
+      for (let side = 0; side < SIDES; side++) {
+        const start = ring * SIDES;
+        const nextSide = (side + 1) % SIDES;
+        const [a, b, c, d] = [start + side, start + nextSide, start + SIDES + side, start + SIDES + nextSide];
+        indices.push(a, c, b, b, c, d);
+      }
+    }
+
+    return new Uint16Array(indices);
+  }
+
   private addRing(
     center: readonly number[],
     tangent: readonly number[],
@@ -106,11 +98,11 @@ export class RibbonMesh {
     for (const [cos, sin] of ringShape) {
       for (let axis = 0; axis < 3; axis++) {
         const direction = (normal[axis] * cos + side[axis] * sin) * width + tangent[axis] * push;
-        this.vertices[this.offset + axis] = center[axis] + direction * RADIUS;
-        this.vertices[this.offset + axis + 3] = direction;
+        this.positions[this.offset + axis] = center[axis] + direction * this.radius;
+        this.normals[this.offset + axis] = direction;
       }
 
-      this.offset += FLOATS_PER_VERTEX;
+      this.offset += 3;
     }
   }
 }

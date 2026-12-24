@@ -11,7 +11,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import type { SceneShapeType } from '../../core/interfaces/scene/scene.type';
+import type { SceneActType } from '../../core/interfaces/scene/scene.type';
 import type { SceneRenderer } from '../../core/scene/scene-renderer';
 
 const MAX_PIXEL_RATIO = 1.5;
@@ -25,7 +25,7 @@ const MAX_FRAME_SECONDS = 1 / 30;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LivingSceneComponent {
-  public readonly shape = input.required<SceneShapeType>();
+  public readonly act = input.required<SceneActType>();
   public readonly isLit = input.required<boolean>();
 
   protected readonly isRunning = signal(false);
@@ -51,8 +51,8 @@ export class LivingSceneComponent {
     });
 
     effect(() => {
-      const [shape, isLit] = [this.shape(), this.isLit()];
-      this.renderer?.setShape(shape);
+      const [act, isLit] = [this.act(), this.isLit()];
+      this.renderer?.setAct(act);
       this.renderer?.setLit(isLit);
       this.settleWhenStill();
     });
@@ -75,7 +75,7 @@ export class LivingSceneComponent {
     }
 
     this.isStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.renderer.setShape(this.shape());
+    this.renderer.setAct(this.act());
     this.renderer.setLit(this.isLit());
     this.resizeObserver = new ResizeObserver(() => this.measure());
     this.resizeObserver.observe(this.host);

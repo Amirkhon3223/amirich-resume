@@ -1,4 +1,4 @@
-import type { SceneShapeType } from '../scene/scene.type';
+import type { SceneActType } from '../scene/scene.type';
 
 export interface ResumePartInterface {
   readonly text: string;
@@ -8,7 +8,7 @@ export interface ResumePartInterface {
 
 export interface ResumeEntryInterface {
   readonly label: string;
-  readonly shape: SceneShapeType;
+  readonly act: SceneActType;
   readonly headline: readonly ResumePartInterface[];
   readonly details?: readonly ResumePartInterface[];
   readonly proof?: ResumePartInterface;

@@ -1,4 +1,4 @@
-<app-living-scene class="scene" [shape]="shape()" [isLit]="isLit()" />
+<app-living-scene class="scene" [act]="act()" [isLit]="isLit()" />
 
 <main class="sheet">
   <header class="intro">
@@ -6,7 +6,7 @@
     <p class="role">Software engineer in New York</p>
   </header>
 
-  <app-resume-table [(shape)]="shape" (pointerleave)="shape.set('portrait')" />
+  <app-resume-table [(act)]="act" (pointerleave)="act.set('portrait')" />
 
   <nav class="actions" aria-label="Page actions">
     <a class="action" routerLink="/portfolio">Portfolio</a>

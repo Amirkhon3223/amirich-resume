@@ -1,37 +1,17 @@
-const PROJECTION = `#version 300 es
-precision highp float;
-uniform vec2 uViewport;
-uniform vec2 uCenter;
-uniform float uScale;
+import { FRAGMENT_HEAD, VERTEX_HEAD } from '../gl/glsl';
 
-vec4 project(vec3 point) {
-  float depth = 1.0 - point.z / 7.0;
-  vec2 pixel = uCenter + vec2(point.x, -point.y) * uScale / depth;
-  vec2 clip = vec2(pixel.x / uViewport.x * 2.0 - 1.0, 1.0 - pixel.y / uViewport.y * 2.0);
-  return vec4(clip * depth, -point.z / 4.0 * depth, depth);
-}
-`;
+const LIGHT = `${FRAGMENT_HEAD}
+uniform vec2 uLightCenter;
+uniform float uHeight;
 
-const LIGHT = `#version 300 es
-precision highp float;
-uniform vec2 uPointer;
-uniform float uLight;
-uniform float uTime;
-uniform float uPixelRatio;
-uniform float uReach;
-out vec4 outColor;
-
-float grain(vec2 pixel) {
-  return fract(sin(dot(floor(pixel), vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
-}
-
-float lightAt(vec2 pixel) {
-  float nearPointer = 1.0 - smoothstep(0.0, uReach, distance(pixel, uPointer));
+float lightHere() {
+  vec2 pixel = vec2(gl_FragCoord.x, uHeight - gl_FragCoord.y) / uPixelRatio;
+  float nearPointer = 1.0 - smoothstep(0.0, uScale * 1.1, distance(pixel, uLightCenter));
   return max(uLight, nearPointer * nearPointer);
 }
 `;
 
-export const RIBBON_VERTEX = `${PROJECTION}
+export const RIBBON_VERTEX = `${VERTEX_HEAD}
 layout(location = 0) in vec3 aPosition;
 layout(location = 1) in vec3 aNormal;
 out vec3 vPosition;
@@ -46,7 +26,6 @@ void main() {
 export const RIBBON_FRAGMENT = `${LIGHT}
 in vec3 vPosition;
 in vec3 vNormal;
-uniform float uHeight;
 
 float softbox(vec3 ray, vec3 direction, float size, float blur) {
   return smoothstep(size, size + blur, dot(ray, normalize(direction)));
@@ -84,37 +63,32 @@ void main() {
   vec3 bright = tint * (0.50 + 0.52 * above) + tint * edge * 0.35;
   bright += vec3(1.0) * (key * 0.9 + strip * 0.35 + glow * 0.12);
 
-  vec2 pixel = vec2(gl_FragCoord.x, uHeight - gl_FragCoord.y) / uPixelRatio;
-  vec3 color = mix(dark, bright, lightAt(pixel));
+  vec3 color = mix(dark, bright, lightHere());
   color *= 0.72 + 0.28 * smoothstep(-1.3, 0.5, vPosition.z);
-  outColor = vec4(color + grain(gl_FragCoord.xy) * 0.045, 1.0);
+  outColor = vec4(color + grain() * 0.045, 1.0);
 }`;
 
-export const PORTRAIT_VERTEX = `#version 300 es
+export const PORTRAIT_VERTEX = `${VERTEX_HEAD}
 layout(location = 0) in vec2 aCorner;
-uniform vec2 uViewport;
 uniform vec4 uRect;
 out vec2 vUv;
 
 void main() {
-  vUv = aCorner;
-  vec2 pixel = uRect.xy + aCorner * uRect.zw;
+  vUv = aCorner * 0.5 + 0.5;
+  vec2 pixel = uRect.xy + vUv * uRect.zw;
   gl_Position = vec4(pixel.x / uViewport.x * 2.0 - 1.0, 1.0 - pixel.y / uViewport.y * 2.0, 0.0, 1.0);
 }`;
 
 export const PORTRAIT_FRAGMENT = `${LIGHT}
 in vec2 vUv;
 uniform sampler2D uImage;
-uniform float uHeight;
-uniform float uOpacity;
 
 void main() {
   vec4 photo = texture(uImage, vUv);
   vec3 color = photo.rgb / max(photo.a, 0.001);
   float luminance = dot(color, vec3(0.299, 0.587, 0.114));
   vec3 dark = vec3(0.93, 0.97, 1.0) * pow(luminance, 1.25) * 0.78;
-  vec2 pixel = vec2(gl_FragCoord.x, uHeight - gl_FragCoord.y) / uPixelRatio;
-  color = mix(dark, color, lightAt(pixel)) + grain(gl_FragCoord.xy) * 0.045;
-  float alpha = smoothstep(0.05, 0.95, photo.a) * uOpacity;
+  color = mix(dark, color, lightHere()) + grain() * 0.045;
+  float alpha = smoothstep(0.05, 0.95, photo.a) * uPresence;
   outColor = vec4(color * alpha, alpha);
 }`;
