@@ -1,5 +1,6 @@
 import { SiteConfig } from '../config/site.config';
 import type { ResumeEntryInterface } from '../interfaces/resume/resume.interfaces';
+import type { SceneCueType } from '../interfaces/scene/scene.type';
 import { WorkLinks } from './projects.data';
 
 const { company, contacts } = SiteConfig;
@@ -7,6 +8,13 @@ const { company, contacts } = SiteConfig;
 const NASA_WINNERS_PAGE =
   'https://science.nasa.gov/directorates/smd/2023-nasa-international-space-apps-challenge-announces-10-global-winners/';
 const NASA_TEAM_ANCHOR = '#hds-sidebar-nav-10:~:text=Oogway%20Comics%20used%20NASA%20data';
+
+const ContactCues: readonly (readonly [contact: keyof typeof contacts, cue: SceneCueType])[] = [
+  ['telegram', 'plane'],
+  ['linkedIn', 'network'],
+  ['gitHub', 'contributions'],
+  ['instagram', 'camera'],
+];
 
 export const ResumeEntries: readonly ResumeEntryInterface[] = [
   {
@@ -76,9 +84,9 @@ export const ResumeEntries: readonly ResumeEntryInterface[] = [
   {
     label: 'Contact',
     cue: 'plane',
-    headline: Object.values(contacts).flatMap((contact, index) => [
+    headline: ContactCues.flatMap(([name, cue], index) => [
       ...(index ? [{ text: ', ' }] : []),
-      { text: contact.label, href: contact.href },
+      { text: contacts[name].label, href: contacts[name].href, cue },
     ]),
   },
 ];

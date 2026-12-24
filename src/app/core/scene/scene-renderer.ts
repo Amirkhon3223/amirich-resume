@@ -5,9 +5,12 @@ import type {
   ScenePointerInterface,
 } from '../interfaces/scene/scene.interfaces';
 import type { SceneActType, SceneCueType } from '../interfaces/scene/scene.type';
+import { CameraAct } from './acts/camera.act';
 import { CityAct } from './acts/city.act';
+import { ContributionsAct } from './acts/contributions.act';
 import { DeskAct } from './acts/desk.act';
 import { EmblemAct } from './acts/emblem.act';
+import { NetworkAct } from './acts/network.act';
 import { PlaneAct } from './acts/plane.act';
 import { RocketAct } from './acts/rocket.act';
 import { PortraitAct } from './acts/portrait.act';
@@ -80,6 +83,9 @@ export class SceneRenderer {
       greetings: () => new SwarmAct(gl, GreetingGlyphs),
       desk: () => new DeskAct(gl),
       plane: () => new PlaneAct(gl),
+      network: () => new NetworkAct(gl),
+      contributions: () => new ContributionsAct(gl),
+      camera: () => new CameraAct(gl),
       works: () => new WorksAct(gl, onLoad),
     };
     this.stars = new Starfield(gl);
