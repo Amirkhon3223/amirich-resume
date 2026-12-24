@@ -9,7 +9,6 @@ const telegram: SocialLinkInterface = {
 export const SiteConfig = {
   name: 'Amirich Isomadinov',
   fullName: 'Amirkhon Isomadinov',
-  localNames: ['Амирхон Исомадинов', 'Амирхони Исомадинов'],
   role: 'Software engineer',
   location: 'New York, USA',
   company: { label: 'Amirich company', href: 'https://amirich.org' } satisfies NavLinkInterface,

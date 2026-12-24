@@ -1,10 +1,5 @@
 <footer class="container-page flex flex-col justify-between gap-4 py-10 text-sm text-muted md:flex-row">
-  <p>
-    &copy; {{ currentYear }} {{ site.fullName }}
-    @for (name of site.localNames; track name) {
-      <span class="ml-3 inline-block">{{ name }}</span>
-    }
-  </p>
+  <p>&copy; {{ currentYear }} {{ site.fullName }}</p>
   <p>
     The owner company:
     <a [href]="site.company.href" target="_blank" rel="noopener" class="font-medium text-accent hover:underline">{{ site.company.label }}</a>
