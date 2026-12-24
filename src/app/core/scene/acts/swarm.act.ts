@@ -1,13 +1,15 @@
 import type { GlyphInterface, SceneActInterface, SceneFrameInterface } from '../../interfaces/scene/scene.interfaces';
 import { FRAGMENT_HEAD, VERTEX_HEAD } from '../gl/glsl';
 import { Mesh } from '../gl/mesh';
+import { paintCanvas } from '../gl/paint';
 import { Program } from '../gl/program';
 import { randomValues } from '../random-values';
 
 const PARTICLE_COUNT = 9000;
 const CANVAS_SIZE = 512;
 const SCALE = 1.16;
-const GLYPH_SECONDS = 3.2;
+const GLYPH_SECONDS = 3.6;
+const MORPH_SECONDS = 1.1;
 const PIXEL_STEP = 2;
 
 const VERTEX = `${VERTEX_HEAD}
@@ -25,7 +27,7 @@ void main() {
   float flight = sin(share * 3.14159265);
   float angle = aGrain.y * 6.2831853 + share * 4.0;
   vec3 point = vec3(mix(aFrom, aTo, share), (aGrain.z - 0.5) * 0.16);
-  point += vec3(cos(angle), sin(angle * 1.3), sin(angle)) * flight * (0.25 + 0.65 * aGrain.w);
+  point += vec3(cos(angle), sin(angle * 1.3), sin(angle)) * flight * (0.12 + 0.40 * aGrain.w);
   point += vec3(sin(uTime * 1.1 + aGrain.y * 40.0), cos(uTime * 0.9 + aGrain.z * 40.0), 0.0) * 0.008;
   point = turned(point, uTurn);
 
@@ -48,15 +50,12 @@ void main() {
 }`;
 
 const scatterOver = ({ paint }: GlyphInterface): Float32Array => {
-  const canvas = document.createElement('canvas');
-  canvas.width = CANVAS_SIZE;
-  canvas.height = CANVAS_SIZE;
-  const context = canvas.getContext('2d', { willReadFrequently: true })!;
-  context.fillStyle = context.strokeStyle = '#fff';
-  context.lineCap = 'round';
-  paint(context);
-
-  const { data } = context.getImageData(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+  const canvas = paintCanvas(CANVAS_SIZE, CANVAS_SIZE, (context) => {
+    context.fillStyle = context.strokeStyle = '#fff';
+    context.lineCap = 'round';
+    paint(context);
+  });
+  const { data } = canvas.getContext('2d')!.getImageData(0, 0, CANVAS_SIZE, CANVAS_SIZE);
   const inked: (readonly [number, number])[] = [];
 
   for (let y = 0; y < CANVAS_SIZE; y += PIXEL_STEP) {
@@ -111,7 +110,7 @@ export class SwarmAct implements SceneActInterface {
 
     this.program.use({
       ...uniforms,
-      uStep: Math.min(((age % GLYPH_SECONDS) / GLYPH_SECONDS) * 2, 1),
+      uStep: Math.min((age % GLYPH_SECONDS) / MORPH_SECONDS, 1),
       uFromColor: this.glyphs[from].color,
       uToColor: this.glyphs[to].color,
     });

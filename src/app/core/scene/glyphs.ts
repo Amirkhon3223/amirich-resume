@@ -1,10 +1,9 @@
 import type { GlyphInterface } from '../interfaces/scene/scene.interfaces';
 import type { ColorType } from '../interfaces/scene/scene.type';
+import { boldFont } from './gl/paint';
 
 const GREETING_SIZE = 100;
 const GREETING_WIDTH = 490;
-
-const font = (size: number): string => `800 ${size}px "Mona Sans", Arial, sans-serif`;
 
 const ellipse = (context: CanvasRenderingContext2D, angle: number): void => {
   context.beginPath();
@@ -20,7 +19,7 @@ const polygon = (context: CanvasRenderingContext2D, points: readonly (readonly [
 };
 
 const word = (context: CanvasRenderingContext2D, text: string, size: number, x = 256, y = 256): void => {
-  context.font = font(size);
+  context.font = boldFont(size);
   context.textAlign = 'center';
   context.textBaseline = 'middle';
   context.fillText(text, x, y);
@@ -35,7 +34,7 @@ const cutOut = (context: CanvasRenderingContext2D, paint: () => void): void => {
 const greeting = (text: string, color: ColorType): GlyphInterface => ({
   color,
   paint: (context) => {
-    context.font = font(GREETING_SIZE);
+    context.font = boldFont(GREETING_SIZE);
     word(context, text, (GREETING_SIZE * GREETING_WIDTH) / context.measureText(text).width);
   },
 });

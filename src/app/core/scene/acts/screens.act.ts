@@ -1,11 +1,13 @@
 import type { SceneActInterface, SceneFrameInterface } from '../../interfaces/scene/scene.interfaces';
 import { FRAGMENT_HEAD, VERTEX_HEAD } from '../gl/glsl';
 import { Mesh } from '../gl/mesh';
+import { paintCanvas } from '../gl/paint';
 import { Program } from '../gl/program';
 import { Texture } from '../gl/texture';
 
 const SCREEN_WIDTH = 512;
 const SCREEN_HEIGHT = 320;
+const DETAIL = 1.75;
 
 type PaintType = (context: CanvasRenderingContext2D) => void;
 
@@ -74,24 +76,20 @@ const screens: readonly PaintType[] = [
   },
 ];
 
-const paintScreens = (): HTMLCanvasElement => {
-  const canvas = document.createElement('canvas');
-  canvas.width = SCREEN_WIDTH;
-  canvas.height = SCREEN_HEIGHT * screens.length;
-  const context = canvas.getContext('2d')!;
-  Object.assign(context, { fillStyle: '#fff', strokeStyle: '#fff', lineWidth: 3, lineCap: 'round', lineJoin: 'round' });
+const paintScreens = (): HTMLCanvasElement =>
+  paintCanvas(SCREEN_WIDTH * DETAIL, SCREEN_HEIGHT * DETAIL * screens.length, (context) => {
+    Object.assign(context, { fillStyle: '#fff', strokeStyle: '#fff', lineWidth: 3, lineCap: 'round', lineJoin: 'round' });
+    context.scale(DETAIL, DETAIL);
 
-  screens.forEach((paint, index) => {
-    context.save();
-    context.translate(0, index * SCREEN_HEIGHT);
-    line(context, [[0, 48], [SCREEN_WIDTH, 48]]);
-    times(3, (dot) => box(context, 24 + dot * 22, 18, 12, 12, true));
-    paint(context);
-    context.restore();
+    screens.forEach((paint, index) => {
+      context.save();
+      context.translate(0, index * SCREEN_HEIGHT);
+      line(context, [[0, 48], [SCREEN_WIDTH, 48]]);
+      times(3, (dot) => box(context, 24 + dot * 22, 18, 12, 12, true));
+      paint(context);
+      context.restore();
+    });
   });
-
-  return canvas;
-};
 
 const VERTEX = `${VERTEX_HEAD}
 layout(location = 0) in vec2 aCorner;
