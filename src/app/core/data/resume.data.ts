@@ -70,7 +70,7 @@ export const ResumeEntries: readonly ResumeEntryInterface[] = [
   },
   {
     label: 'Open to',
-    cue: 'door',
+    cue: 'desk',
     headline: [{ text: 'Remote, full-time or contract work' }],
   },
   {

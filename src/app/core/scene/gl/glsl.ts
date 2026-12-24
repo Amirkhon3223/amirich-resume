@@ -29,7 +29,7 @@ vec4 project(vec3 point) {
   float depth = 1.0 - point.z / 7.0;
   vec2 pixel = uCenter + vec2(point.x, -point.y) * uScale / depth;
   vec2 clip = vec2(pixel.x / uViewport.x * 2.0 - 1.0, 1.0 - pixel.y / uViewport.y * 2.0);
-  return vec4(clip * depth, -point.z / 4.0 * depth, depth);
+  return vec4(clip * depth, 1.034 * depth - 0.102, depth);
 }
 
 vec3 turned(vec3 point, vec2 turn) {

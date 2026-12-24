@@ -15,6 +15,8 @@ export interface SolidPartInterface {
   readonly size?: PointType;
 }
 
+const CORNER_STEPS = 10;
+
 const FACES = [
   { normal: [0, 1, 0], corners: [[-1, 1, -1], [1, 1, -1], [-1, 1, 1], [1, 1, 1]] },
   { normal: [0, 0, 1], corners: [[-1, 0, 1], [1, 0, 1], [-1, 1, 1], [1, 1, 1]] },
@@ -55,6 +57,40 @@ export const lathe = (profile: readonly (readonly [radius: number, height: numbe
   });
 
   return { positions, normals, indices };
+};
+
+export const slab = (width: number, height: number, radius: number, depth: number): ShapeInterface => {
+  const outline = [
+    [1, 1],
+    [-1, 1],
+    [-1, -1],
+    [1, -1],
+  ].flatMap(([sideX, sideY], quarter) =>
+    Array.from({ length: CORNER_STEPS + 1 }, (_, step) => {
+      const angle = (quarter + step / CORNER_STEPS) * (Math.PI / 2);
+      const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+      return [sideX * (width / 2 - radius) + cos * radius, sideY * (height / 2 - radius) + sin * radius, cos, sin];
+    }),
+  );
+  const count = outline.length;
+  const rows = [
+    { z: depth, normal: () => [0, 0, 1] },
+    { z: depth, normal: (cos: number, sin: number) => [cos, sin, 0] },
+    { z: -depth, normal: (cos: number, sin: number) => [cos, sin, 0] },
+    { z: -depth, normal: () => [0, 0, -1] },
+  ];
+  const cap = (start: number): number[] =>
+    Array.from({ length: count - 2 }).flatMap((_, step) => [start, start + step + 1, start + step + 2]);
+  const rim = outline.flatMap((_, step) => {
+    const next = (step + 1) % count;
+    return [count + step, count * 2 + step, count + next, count + next, count * 2 + step, count * 2 + next];
+  });
+
+  return {
+    positions: rows.flatMap(({ z }) => outline.flatMap(([x, y]) => [x, y, z])),
+    normals: rows.flatMap(({ normal }) => outline.flatMap(([, , cos, sin]) => normal(cos, sin))),
+    indices: [...cap(0), ...rim, ...cap(count * 3)],
+  };
 };
 
 export const createSolid = (gl: WebGL2RenderingContext, parts: readonly SolidPartInterface[]): Mesh => {

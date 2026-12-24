@@ -6,7 +6,7 @@ import type {
 } from '../interfaces/scene/scene.interfaces';
 import type { SceneActType, SceneCueType } from '../interfaces/scene/scene.type';
 import { CityAct } from './acts/city.act';
-import { DoorAct } from './acts/door.act';
+import { DeskAct } from './acts/desk.act';
 import { EmblemAct } from './acts/emblem.act';
 import { PlaneAct } from './acts/plane.act';
 import { RocketAct } from './acts/rocket.act';
@@ -78,7 +78,7 @@ export class SceneRenderer {
       city: () => new CityAct(gl),
       tools: () => new SwarmAct(gl, ToolGlyphs),
       greetings: () => new SwarmAct(gl, GreetingGlyphs),
-      door: () => new DoorAct(gl),
+      desk: () => new DeskAct(gl),
       plane: () => new PlaneAct(gl),
       works: () => new WorksAct(gl, onLoad),
     };

@@ -4,7 +4,7 @@ import type { UniformType } from '../../interfaces/scene/scene.type';
 import { FRAGMENT_HEAD, VERTEX_HEAD } from '../gl/glsl';
 import { Mesh } from '../gl/mesh';
 import { Program } from '../gl/program';
-import { createSlabRim } from '../gl/slab';
+import { createSolid, slab } from '../gl/solid';
 import { Texture } from '../gl/texture';
 
 interface DeviceInterface {
@@ -76,7 +76,7 @@ out float vHeight;
 
 void main() {
   vPoint = aCorner * uSize * 0.5;
-  vec3 point = placed(vec3(vPoint, uDepth));
+  vec3 point = placed(vec3(vPoint, uDepth + 0.001));
   vNormal = normalize(turned(turned(vec3(0.0, 0.0, 1.0), vec2(uLean + uFlip, 0.0)), uTurn));
   vHeight = vPoint.y / uSize.y + 0.5;
   gl_Position = project(point);
@@ -118,12 +118,12 @@ void main() {
 
 const RIM_VERTEX = `${VERTEX_HEAD}${DEVICE_VIEW}
 layout(location = 0) in vec3 aPosition;
-layout(location = 1) in vec2 aNormal;
+layout(location = 1) in vec3 aNormal;
 out vec3 vNormal;
 
 void main() {
-  vNormal = turned(turned(vec3(aNormal, 0.0), vec2(uLean + uFlip, 0.0)), uTurn);
-  gl_Position = project(placed(vec3(aPosition.xy, aPosition.z * uDepth)));
+  vNormal = turned(turned(aNormal, vec2(uLean + uFlip, 0.0)), uTurn);
+  gl_Position = project(placed(aPosition));
 }`;
 
 const RIM_FRAGMENT = `${FRAGMENT_HEAD}
@@ -193,7 +193,9 @@ export class WorksAct implements SceneActInterface {
     this.rimProgram = new Program(gl, RIM_VERTEX, RIM_FRAGMENT);
     this.auraProgram = new Program(gl, AURA_VERTEX, AURA_FRAGMENT);
     this.quad = new Mesh(gl, gl.TRIANGLE_STRIP, [Mesh.corners]);
-    this.rims = DEVICES.map(({ size, radius }) => createSlabRim(gl, ...size, radius));
+    this.rims = DEVICES.map(({ size, radius, depth }) =>
+      createSolid(gl, [{ shape: slab(...size, radius, depth), color: [0, 0, 0] }]),
+    );
     this.load(0);
   }
 

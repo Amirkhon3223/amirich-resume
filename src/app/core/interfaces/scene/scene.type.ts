@@ -1,6 +1,5 @@
 export type SceneActType =
   | 'portrait'
-  | 'door'
   | 'rocket'
   | 'works'
   | 'screens'
