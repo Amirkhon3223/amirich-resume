@@ -11,7 +11,7 @@ const NASA_TEAM_ANCHOR = '#hds-sidebar-nav-10:~:text=Oogway%20Comics%20used%20NA
 export const ResumeEntries: readonly ResumeEntryInterface[] = [
   {
     label: 'Award',
-    cue: 'planet',
+    cue: 'rocket',
     headline: [{ text: 'NASA Space Apps Challenge 2023, Global Winner' }],
     details: [
       { text: 'Art & Technology Award with team ' },

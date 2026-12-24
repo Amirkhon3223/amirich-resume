@@ -9,7 +9,7 @@ import { CityAct } from './acts/city.act';
 import { DoorAct } from './acts/door.act';
 import { EmblemAct } from './acts/emblem.act';
 import { PlaneAct } from './acts/plane.act';
-import { PlanetAct } from './acts/planet.act';
+import { RocketAct } from './acts/rocket.act';
 import { PortraitAct } from './acts/portrait.act';
 import { ScreensAct } from './acts/screens.act';
 import { SwarmAct } from './acts/swarm.act';
@@ -72,7 +72,7 @@ export class SceneRenderer {
     this.active = home;
     this.factories = {
       portrait: () => new PortraitAct(gl, portrait),
-      planet: () => new PlanetAct(gl),
+      rocket: () => new RocketAct(gl),
       screens: () => new ScreensAct(gl),
       emblem: () => new EmblemAct(gl),
       city: () => new CityAct(gl),
