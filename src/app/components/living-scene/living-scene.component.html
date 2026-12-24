@@ -1,12 +1,19 @@
 <img
   #portrait
-  class="portrait"
+  class="image"
   [class.is-lit]="isLit()"
   [class.is-hidden]="isRunning()"
-  src="/assets/images/portrait.webp"
-  width="543"
-  height="683"
-  alt="Portrait of Amirich Isomadinov"
+  [class.is-screen]="isScrollable()"
+  [src]="image().source"
+  [width]="image().width"
+  [height]="image().height"
+  [alt]="image().alt"
   fetchpriority="high"
 >
-<canvas #canvas class="canvas" [class.is-hidden]="!isRunning()" aria-hidden="true"></canvas>
+<canvas
+  #canvas
+  class="canvas"
+  [class.is-hidden]="!isRunning()"
+  [class.can-grab]="isScrollable()"
+  aria-hidden="true"
+></canvas>

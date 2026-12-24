@@ -1,9 +1,0 @@
-@for (work of works; track work.href; let i = $index) {
-  <app-wall [index]="i">
-    <app-work-wall [index]="i" [work]="work" />
-  </app-wall>
-}
-
-<app-wall [index]="works.length">
-  <app-archive-wall />
-</app-wall>

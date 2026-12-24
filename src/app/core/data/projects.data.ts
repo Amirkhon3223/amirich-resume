@@ -14,7 +14,6 @@ export const Works: readonly WorkInterface[] = [
     description: 'Practice management for solo attorneys, a product of Amirich LLC',
     href: WorkLinks.lexFlow,
     image: '/assets/images/work/lexflow',
-    tone: '#f6f6f9',
     stack: 'Web app, AI',
   },
   {
@@ -22,7 +21,6 @@ export const Works: readonly WorkInterface[] = [
     description: 'Carriage and bike tours with booking, Stripe payments and an admin panel',
     href: WorkLinks.centralParkTours,
     image: '/assets/images/work/central-park-tours',
-    tone: '#333028',
     stack: 'React, Go, SQLite',
   },
   {
@@ -30,7 +28,6 @@ export const Works: readonly WorkInterface[] = [
     description: 'English and business school near Penn Station, with online applications',
     href: WorkLinks.nyieb,
     image: '/assets/images/work/nyieb',
-    tone: '#8a8e8a',
     stack: 'React, TypeScript, Node.js',
   },
   {
@@ -38,7 +35,6 @@ export const Works: readonly WorkInterface[] = [
     description: 'Movers in the Toronto area. Ten languages, and quotes land in the CRM',
     href: WorkLinks.meridian,
     image: '/assets/images/work/meridian',
-    tone: '#9ea2b4',
     stack: 'React, i18next',
   },
   {
@@ -46,7 +42,6 @@ export const Works: readonly WorkInterface[] = [
     description: 'Remodels, decks and roofs in York, Pennsylvania',
     href: 'https://nickofalltradesllc.com/',
     image: '/assets/images/work/nick',
-    tone: '#d3d0cb',
     stack: 'React, Node.js, Docker',
   },
   {
@@ -54,7 +49,6 @@ export const Works: readonly WorkInterface[] = [
     description: 'Bikes, e-bikes and scooters two blocks from Central Park',
     href: 'https://newyorkbikerentals.com/',
     image: '/assets/images/work/new-york-bike-rentals',
-    tone: '#959a94',
     stack: 'React, TypeScript, Zustand',
   },
   {
@@ -62,7 +56,6 @@ export const Works: readonly WorkInterface[] = [
     description: 'A van that diagnoses and repairs cars in Brooklyn and Staten Island',
     href: 'https://drny.us/',
     image: '/assets/images/work/dr-lab',
-    tone: '#e4e6ec',
     stack: 'React, TypeScript',
   },
 ];

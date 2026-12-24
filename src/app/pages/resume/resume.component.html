@@ -1,18 +1,15 @@
-<app-living-scene class="scene" [act]="act()" [isLit]="isLit()" />
-
-<main class="sheet">
-  <header class="intro">
+<app-stage-layout [cue]="cue()" [isLit]="isLit()" [image]="portrait">
+  <header>
     <h1 class="name">Amirich Isomadinov</h1>
     <p class="role">Software engineer in New York</p>
   </header>
 
-  <app-resume-table [(act)]="act" (pointerleave)="act.set('portrait')" />
+  <app-resume-table [(cue)]="cue" (pointerleave)="cue.set('portrait')" />
 
-  <nav class="actions" aria-label="Page actions">
-    <a class="action" routerLink="/portfolio">Portfolio</a>
+  <div class="actions">
     <button type="button" class="action" (click)="print()">Save as PDF</button>
     <button type="button" class="action" (click)="toggleLight()">
       <span class="key" aria-hidden="true">Esc</span>{{ isLit() ? 'Turn off the light' : 'Turn on the light' }}
     </button>
-  </nav>
-</main>
+  </div>
+</app-stage-layout>

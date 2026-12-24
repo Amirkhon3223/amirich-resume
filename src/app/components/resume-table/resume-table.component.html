@@ -1,21 +1,21 @@
 @for (entry of entries; track entry.label) {
-  <section
-    #row
-    class="row"
-    [class.is-active]="act() === entry.act"
-    (pointerenter)="act.set(entry.act)"
-    (focusin)="act.set(entry.act)"
-    (click)="act.set(entry.act)"
+  <app-list-row
+    [isActive]="entry === activeEntry()"
+    (pointerenter)="cue.set(entry.cue)"
+    (focusin)="cue.set(entry.cue)"
+    (click)="cue.set(entry.cue)"
   >
-    <h2 class="label">{{ entry.label }}</h2>
-    <div>
-      <p class="headline"><app-rich-text [parts]="entry.headline" /></p>
-      @if (entry.details; as details) {
-        <p class="details"><app-rich-text [parts]="details" /></p>
-      }
-      @if (entry.proof; as proof) {
-        <p class="proof"><app-external-link [href]="proof.href!">{{ proof.text }}</app-external-link></p>
-      }
-    </div>
-  </section>
+    <section class="row">
+      <h2 class="label">{{ entry.label }}</h2>
+      <div>
+        <p class="headline"><app-rich-text [parts]="entry.headline" (cueChange)="cue.set($event ?? entry.cue)" /></p>
+        @if (entry.details; as details) {
+          <p class="details"><app-rich-text [parts]="details" (cueChange)="cue.set($event ?? entry.cue)" /></p>
+        }
+        @if (entry.action; as action) {
+          <p class="action"><app-rich-text [parts]="[action]" /></p>
+        }
+      </div>
+    </section>
+  </app-list-row>
 }

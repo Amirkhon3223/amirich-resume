@@ -1,9 +1,0 @@
-<h2 class="sr-only">More work</h2>
-<ul class="list">
-  @for (project of projects; track project.href) {
-    <li>
-      <app-external-link class="title" [href]="project.href">{{ project.title }}</app-external-link>
-      <p class="text">{{ project.description }}</p>
-    </li>
-  }
-</ul>

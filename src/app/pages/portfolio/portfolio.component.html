@@ -1,5 +1,42 @@
-<main>
-  <h1 class="sr-only">Portfolio</h1>
-  <app-room />
-</main>
-<app-control-bar />
+<app-stage-layout [cue]="cue()" [image]="cover">
+  <header>
+    <a class="back" routerLink="/">
+      <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M14 8H3M7.5 3 2.5 8l5 5" />
+      </svg>
+      Back to resume
+    </a>
+    <h1 class="title">Portfolio</h1>
+    <p class="text-steel">Scroll or drag the screens, both versions move together</p>
+  </header>
+
+  <div>
+    @for (work of works; track work.title; let index = $index) {
+      <app-list-row
+        [isActive]="selected() === index"
+        (pointerenter)="selected.set(index)"
+        (focusin)="selected.set(index)"
+        (click)="selected.set(index)"
+      >
+        <div class="heading">
+          <h2 class="font-medium">{{ work.title }}</h2>
+          <app-external-link class="site" [href]="work.href">{{ hostOf(work.href) }}</app-external-link>
+        </div>
+        <p class="description">{{ work.description }}</p>
+        <p class="stack">{{ work.stack }}</p>
+      </app-list-row>
+    }
+  </div>
+
+  <section>
+    <h2 class="font-medium">More projects</h2>
+    <ul class="more">
+      @for (project of moreProjects; track project.href) {
+        <li>
+          <app-external-link [href]="project.href">{{ project.title }}</app-external-link>
+          <p class="text-steel">{{ project.description }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+</app-stage-layout>

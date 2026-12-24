@@ -6,6 +6,5 @@ export interface ProjectInterface {
 
 export interface WorkInterface extends ProjectInterface {
   readonly image: string;
-  readonly tone: string;
   readonly stack: string;
 }

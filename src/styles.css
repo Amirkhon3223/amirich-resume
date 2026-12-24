@@ -19,29 +19,7 @@
   line-gap-override: 0%;
 }
 
-@property --entry-angle {
-  syntax: '<angle>';
-  inherits: true;
-  initial-value: 0deg;
-}
-
 @layer base {
-  :root {
-    --bar-height: 6rem;
-  }
-
-  @media (max-width: 639px) {
-    :root {
-      --bar-height: 7.75rem;
-    }
-  }
-
-  @media (min-width: 640px) and (max-height: 520px) {
-    :root {
-      --bar-height: 4rem;
-    }
-  }
-
   html {
     color-scheme: dark;
     -webkit-font-smoothing: antialiased;

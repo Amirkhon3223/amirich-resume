@@ -5,13 +5,15 @@ import {
   ElementRef,
   NgZone,
   afterNextRender,
+  computed,
   effect,
   inject,
   input,
   signal,
   viewChild,
 } from '@angular/core';
-import type { SceneActType } from '../../core/interfaces/scene/scene.type';
+import type { SceneActType, SceneCueType } from '../../core/interfaces/scene/scene.type';
+import type { SceneImageInterface } from '../../core/interfaces/scene/scene.interfaces';
 import type { SceneRenderer } from '../../core/scene/scene-renderer';
 
 const PIXEL_BUDGET = 9_000_000;
@@ -20,6 +22,8 @@ const SLOW_FRAMES_LIMIT = 45;
 const QUALITY_STEP = 0.8;
 const MIN_QUALITY = 0.5;
 const MAX_FRAME_SECONDS = 1 / 30;
+const WHEEL_SPEED = 1 / 2400;
+const DRAG_SPEED = 1 / 700;
 
 @Component({
   selector: 'app-living-scene',
@@ -29,9 +33,11 @@ const MAX_FRAME_SECONDS = 1 / 30;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LivingSceneComponent {
-  public readonly act = input.required<SceneActType>();
+  public readonly cue = input.required<SceneCueType>();
   public readonly isLit = input.required<boolean>();
+  public readonly image = input.required<SceneImageInterface>();
 
+  protected readonly isScrollable = computed(() => this.image().act === 'works');
   protected readonly isRunning = signal(false);
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
@@ -57,8 +63,8 @@ export class LivingSceneComponent {
     });
 
     effect(() => {
-      const [act, isLit] = [this.act(), this.isLit()];
-      this.renderer?.setAct(act);
+      const [cue, isLit] = [this.cue(), this.isLit()];
+      this.renderer?.setCue(cue);
       this.renderer?.setLit(isLit);
       this.settleWhenStill();
     });
@@ -74,19 +80,24 @@ export class LivingSceneComponent {
       return;
     }
 
-    this.renderer = SceneRenderer.create(canvas, portrait);
+    this.renderer = SceneRenderer.create(canvas, portrait, this.image().act, () => this.settleWhenStill());
 
     if (!this.renderer) {
       return;
     }
 
     this.isStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.renderer.setAct(this.act());
+    this.renderer.setCue(this.cue());
     this.renderer.setLit(this.isLit());
     this.resizeObserver = new ResizeObserver(() => this.measure());
     this.resizeObserver.observe(this.host);
     canvas.addEventListener('webglcontextlost', () => this.isRunning.set(false), { signal });
     this.isRunning.set(true);
+
+    if (this.isScrollable()) {
+      canvas.addEventListener('wheel', (event) => this.scrollScreens(event, event.deltaY * WHEEL_SPEED), { signal });
+      canvas.addEventListener('pointermove', (event) => this.dragScreens(event), { signal });
+    }
 
     if (!this.isStill) {
       addEventListener('pointermove', (event) => this.followPointer(event), { signal, passive: true });
@@ -137,6 +148,18 @@ export class LivingSceneComponent {
   private followPointer({ clientX, clientY }: PointerEvent): void {
     const { x, y } = this.host.getBoundingClientRect();
     this.renderer?.setPointer({ x: clientX - x, y: clientY - y });
+  }
+
+  private dragScreens(event: PointerEvent): void {
+    if (event.buttons || event.pointerType === 'touch') {
+      this.scrollScreens(event, -event.movementY * DRAG_SPEED);
+    }
+  }
+
+  private scrollScreens(event: Event, share: number): void {
+    event.preventDefault();
+    this.renderer?.scrollBy(share);
+    this.settleWhenStill();
   }
 
   private settleWhenStill(): void {

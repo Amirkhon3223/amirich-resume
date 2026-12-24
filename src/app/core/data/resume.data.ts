@@ -11,18 +11,18 @@ const NASA_TEAM_ANCHOR = '#hds-sidebar-nav-10:~:text=Oogway%20Comics%20used%20NA
 export const ResumeEntries: readonly ResumeEntryInterface[] = [
   {
     label: 'Award',
-    act: 'planet',
+    cue: 'planet',
     headline: [{ text: 'NASA Space Apps Challenge 2023, Global Winner' }],
     details: [
       { text: 'Art & Technology Award with team ' },
       { text: 'Oogway Comics', href: WorkLinks.oogwayComics },
       { text: ', one of 10 winners out of 5,556 projects.' },
     ],
-    proof: { text: 'See our team on nasa.gov', href: `${NASA_WINNERS_PAGE}${NASA_TEAM_ANCHOR}` },
+    action: { text: 'See our team on nasa.gov', href: `${NASA_WINNERS_PAGE}${NASA_TEAM_ANCHOR}` },
   },
   {
     label: 'Experience',
-    act: 'screens',
+    cue: 'screens',
     headline: [{ text: 'Seven years of building web applications' }],
     details: [
       { text: 'CRM and ERP systems, booking flows, high-load platforms, admin panels for food delivery, CRM for pharmacies and restaurants.' },
@@ -30,7 +30,7 @@ export const ResumeEntries: readonly ResumeEntryInterface[] = [
   },
   {
     label: 'Company',
-    act: 'emblem',
+    cue: 'emblem',
     headline: [{ text: 'Owner of ' }, { text: company.label, href: company.href }],
     details: [
       { text: 'A product company. Our ' },
@@ -40,7 +40,7 @@ export const ResumeEntries: readonly ResumeEntryInterface[] = [
   },
   {
     label: 'Clients',
-    act: 'city',
+    cue: 'city',
     headline: [{ text: 'New York, Pennsylvania and Toronto' }],
     details: [
       { text: 'Central Park City Tours', href: WorkLinks.centralParkTours },
@@ -48,30 +48,34 @@ export const ResumeEntries: readonly ResumeEntryInterface[] = [
       { text: 'NYIEB', href: WorkLinks.nyieb },
       { text: ', ' },
       { text: 'Meridian Moving', href: WorkLinks.meridian },
-      { text: ' and more in the ' },
-      { text: 'portfolio', route: '/portfolio' },
       { text: '.' },
     ],
   },
   {
+    label: 'Portfolio',
+    cue: 'works',
+    headline: [{ text: 'Seven websites, on a computer and on a phone' }],
+    action: { text: 'Open the portfolio', route: '/portfolio' },
+  },
+  {
     label: 'Skills',
-    act: 'tools',
+    cue: 'tools',
     headline: [{ text: 'Angular, React, TypeScript, Go' }],
     details: [{ text: 'RxJS, NgRx, Redux, Tailwind, Node.js, Python, REST, GraphQL, Docker, CI/CD.' }],
   },
   {
     label: 'Languages',
-    act: 'greetings',
+    cue: 'greetings',
     headline: [{ text: 'English, Russian, Tajik' }],
   },
   {
     label: 'Open to',
-    act: 'door',
+    cue: 'door',
     headline: [{ text: 'Remote, full-time or contract work' }],
   },
   {
     label: 'Contact',
-    act: 'plane',
+    cue: 'plane',
     headline: Object.values(contacts).flatMap((contact, index) => [
       ...(index ? [{ text: ', ' }] : []),
       { text: contact.label, href: contact.href },

@@ -4,7 +4,7 @@ import type {
   SceneLayoutInterface,
   ScenePointerInterface,
 } from '../interfaces/scene/scene.interfaces';
-import type { SceneActType } from '../interfaces/scene/scene.type';
+import type { SceneActType, SceneCueType } from '../interfaces/scene/scene.type';
 import { CityAct } from './acts/city.act';
 import { DoorAct } from './acts/door.act';
 import { EmblemAct } from './acts/emblem.act';
@@ -13,6 +13,7 @@ import { PlanetAct } from './acts/planet.act';
 import { PortraitAct } from './acts/portrait.act';
 import { ScreensAct } from './acts/screens.act';
 import { SwarmAct } from './acts/swarm.act';
+import { WorksAct } from './acts/works.act';
 import { GreetingGlyphs, ToolGlyphs } from './glyphs';
 import { Starfield } from './starfield';
 
@@ -36,12 +37,14 @@ interface StageInterface {
 }
 
 export class SceneRenderer {
-  private readonly factories: Readonly<Record<SceneActType, () => SceneActInterface>>;
+  private readonly factories: Readonly<Partial<Record<SceneActType, () => SceneActInterface>>>;
   private readonly stages = new Map<SceneActType, StageInterface>();
   private readonly stars: Starfield;
 
   private layout?: SceneLayoutInterface;
-  private active: SceneActType = 'portrait';
+  private active: SceneActType;
+  private detail?: string;
+  private wheel = 0;
   private pointerGoal = AWAY;
   private pointer = AWAY;
   private turn: ScenePointerInterface = { x: 0, y: 0 };
@@ -50,15 +53,23 @@ export class SceneRenderer {
   private time = 0;
   private warmUp = 0;
 
-  public static create(canvas: HTMLCanvasElement, portrait: HTMLImageElement): SceneRenderer | null {
+  public static create(
+    canvas: HTMLCanvasElement,
+    portrait: HTMLImageElement,
+    home: SceneActType,
+    onLoad: () => void,
+  ): SceneRenderer | null {
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: true });
-    return gl && new SceneRenderer(gl, portrait);
+    return gl && new SceneRenderer(gl, portrait, home, onLoad);
   }
 
   private constructor(
     private readonly gl: WebGL2RenderingContext,
     portrait: HTMLImageElement,
+    private readonly home: SceneActType,
+    onLoad: () => void,
   ) {
+    this.active = home;
     this.factories = {
       portrait: () => new PortraitAct(gl, portrait),
       planet: () => new PlanetAct(gl),
@@ -69,9 +80,10 @@ export class SceneRenderer {
       greetings: () => new SwarmAct(gl, GreetingGlyphs),
       door: () => new DoorAct(gl),
       plane: () => new PlaneAct(gl),
+      works: () => new WorksAct(gl, onLoad),
     };
     this.stars = new Starfield(gl);
-    this.stage('portrait').presence = 1;
+    this.stage(home).presence = 1;
 
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -85,8 +97,14 @@ export class SceneRenderer {
     canvas.height = Math.round(layout.height * layout.pixelRatio);
   }
 
-  public setAct(act: SceneActType): void {
+  public setCue(cue: SceneCueType): void {
+    const [act, detail] = cue.split(':') as [SceneActType, string?];
     this.active = act;
+    this.detail = detail;
+  }
+
+  public scrollBy(share: number): void {
+    this.wheel += share;
   }
 
   public setPointer(pointer: ScenePointerInterface): void {
@@ -143,15 +161,15 @@ export class SceneRenderer {
 
   private createStage(name: SceneActType): StageInterface {
     try {
-      return { act: this.factories[name](), age: 0, presence: 0 };
+      return { act: this.factories[name]!(), age: 0, presence: 0 };
     } catch (error) {
       console.error(`Scene "${name}" is unavailable`, error);
 
-      if (name === 'portrait') {
+      if (name === this.home) {
         throw error;
       }
 
-      return this.stage('portrait');
+      return this.stage(this.home);
     }
   }
 
@@ -166,7 +184,9 @@ export class SceneRenderer {
       stage.age += seconds;
       stage.presence = approach(stage.presence, stage === active ? 1 : 0, 6, seconds);
     });
-    this.warmUpNextAct(seconds);
+    if (this.home === 'portrait') {
+      this.warmUpNextAct(seconds);
+    }
   }
 
   private warmUpNextAct(seconds: number): void {
@@ -214,6 +234,8 @@ export class SceneRenderer {
       age,
       presence,
       isStill,
+      detail: this.detail,
+      wheel: this.wheel,
       pointer,
       turn,
       layout,

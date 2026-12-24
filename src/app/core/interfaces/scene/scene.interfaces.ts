@@ -1,4 +1,12 @@
-import type { ColorType, UniformType } from './scene.type';
+import type { ColorType, SceneActType, UniformType } from './scene.type';
+
+export interface SceneImageInterface {
+  readonly act: SceneActType;
+  readonly source: string;
+  readonly width: number;
+  readonly height: number;
+  readonly alt: string;
+}
 
 export interface ScenePointerInterface {
   readonly x: number;
@@ -18,6 +26,8 @@ export interface SceneFrameInterface {
   readonly age: number;
   readonly presence: number;
   readonly isStill: boolean;
+  readonly detail?: string;
+  readonly wheel: number;
   readonly pointer: ScenePointerInterface;
   readonly turn: ScenePointerInterface;
   readonly layout: SceneLayoutInterface;
