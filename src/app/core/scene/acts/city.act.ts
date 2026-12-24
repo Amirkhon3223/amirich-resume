@@ -78,7 +78,7 @@ float traffic(float along, float lane, float way) {
   float speed = (0.10 + 0.08 * hash(lane)) * way;
   float place = along * 9.0 - uTime * speed * 9.0 + hash(lane + 5.0) * 30.0;
   float isCar = step(0.45, hash(floor(place) + lane * 31.0));
-  return isCar * exp(-pow((fract(place) - 0.5) * 7.0, 2.0));
+  return isCar * bell((fract(place) - 0.5) * 7.0);
 }
 
 void main() {

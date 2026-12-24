@@ -22,6 +22,7 @@ const HALF_WIDTH_UNITS = 1.5;
 const YAW_REACH = 0.84;
 const PITCH_REACH = 0.2;
 const HIDDEN = 0.01;
+const BACKDROP = [12 / 255, 14 / 255, 17 / 255] as const;
 const WARM_UP_SECONDS = 0.25;
 const AWAY: ScenePointerInterface = { x: -99999, y: -99999 };
 
@@ -50,7 +51,7 @@ export class SceneRenderer {
   private warmUp = 0;
 
   public static create(canvas: HTMLCanvasElement, portrait: HTMLImageElement): SceneRenderer | null {
-    const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' });
+    const gl = canvas.getContext('webgl2', { alpha: false, antialias: true });
     return gl && new SceneRenderer(gl, portrait);
   }
 
@@ -74,7 +75,7 @@ export class SceneRenderer {
 
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.clearColor(0, 0, 0, 0);
+    gl.clearColor(...BACKDROP, 1);
   }
 
   public setLayout(layout: SceneLayoutInterface): void {
@@ -98,9 +99,9 @@ export class SceneRenderer {
   }
 
   public settle(): void {
-    this.stage(this.active);
-    this.stages.forEach((stage, name) => {
-      stage.presence = name === this.active ? 1 : 0;
+    const active = this.stage(this.active);
+    this.stages.forEach((stage) => {
+      stage.presence = stage === active ? 1 : 0;
       stage.age = STILL_AGE;
     });
     this.time = STILL_AGE;
@@ -135,9 +136,23 @@ export class SceneRenderer {
   }
 
   private stage(name: SceneActType): StageInterface {
-    const stage = this.stages.get(name) ?? { act: this.factories[name](), age: 0, presence: 0 };
+    const stage = this.stages.get(name) ?? this.createStage(name);
     this.stages.set(name, stage);
     return stage;
+  }
+
+  private createStage(name: SceneActType): StageInterface {
+    try {
+      return { act: this.factories[name](), age: 0, presence: 0 };
+    } catch (error) {
+      console.error(`Scene "${name}" is unavailable`, error);
+
+      if (name === 'portrait') {
+        throw error;
+      }
+
+      return this.stage('portrait');
+    }
   }
 
   private changeActs(seconds: number): void {
@@ -147,7 +162,7 @@ export class SceneRenderer {
       active.age = 0;
     }
 
-    this.stages.forEach((stage) => {
+    new Set(this.stages.values()).forEach((stage) => {
       stage.age += seconds;
       stage.presence = approach(stage.presence, stage === active ? 1 : 0, 6, seconds);
     });
@@ -206,7 +221,7 @@ export class SceneRenderer {
     });
 
     this.stars.draw(frameFor(time, 1 - (this.stages.get('portrait')?.presence ?? 0) * 0.6));
-    this.stages.forEach(({ act, age, presence }) => {
+    new Set(this.stages.values()).forEach(({ act, age, presence }) => {
       if (presence > HIDDEN) {
         gl.clear(gl.DEPTH_BUFFER_BIT);
         act.draw(frameFor(age, presence));

@@ -88,8 +88,7 @@ const DUST_FRAGMENT = `${FRAGMENT_HEAD}
 in float vPower;
 
 void main() {
-  float dot = smoothstep(0.5, 0.1, length(gl_PointCoord - 0.5));
-  outColor = vec4(vec3(1.0, 0.86, 0.6) * dot * vPower * uPresence * (1.0 + uLight), 0.0);
+  outColor = vec4(vec3(1.0, 0.86, 0.6) * spot(0.1) * vPower * uPresence * (1.0 + uLight), 0.0);
 }`;
 
 const letterOutlines = (): readonly (readonly PointType[])[] => {

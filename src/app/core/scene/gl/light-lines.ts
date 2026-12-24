@@ -34,7 +34,7 @@ uniform vec3 uTraceColor;
 void main() {
   float wire = exp(-vAcross * vAcross * 14.0) + exp(-vAcross * vAcross * 3.0) * 0.16;
   float drawn = smoothstep(vAlong - 0.05, vAlong + 0.01, uAge * 0.7);
-  float trace = exp(-pow((fract(vAlong - uTime * 0.09 + 0.5) - 0.5) * 11.0, 2.0));
+  float trace = bell((fract(vAlong - uTime * 0.09 + 0.5) - 0.5) * 11.0);
   vec3 color = uColor + uTraceColor * trace * 1.6;
   outColor = vec4(color * wire * drawn * uPresence * (1.0 + uLight), 0.0);
 }`;

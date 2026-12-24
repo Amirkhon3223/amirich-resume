@@ -11,6 +11,10 @@ uniform float uPresence;
 uniform float uLight;
 uniform float uPixelRatio;
 
+float bell(float x) {
+  return exp(-x * x);
+}
+
 float hash(float seed) {
   return fract(sin(seed * 91.3458) * 47453.5453);
 }
@@ -42,6 +46,10 @@ vec2 rolled(vec2 point, float angle) {
 
 export const FRAGMENT_HEAD = `${HEAD}
 out vec4 outColor;
+
+float spot(float core) {
+  return 1.0 - smoothstep(core, 0.5, length(gl_PointCoord - 0.5));
+}
 
 float grain() {
   return hash2(floor(gl_FragCoord.xy)) - 0.5;

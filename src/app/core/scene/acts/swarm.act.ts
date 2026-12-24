@@ -44,8 +44,7 @@ const FRAGMENT = `${FRAGMENT_HEAD}
 in vec3 vColor;
 
 void main() {
-  float dot = smoothstep(0.5, 0.18, length(gl_PointCoord - 0.5));
-  outColor = vec4(vColor * dot * uPresence * (1.0 + uLight * 0.6), 0.0);
+  outColor = vec4(vColor * spot(0.18) * uPresence * (1.0 + uLight * 0.6), 0.0);
 }`;
 
 const scatterOver = ({ paint }: GlyphInterface): Float32Array => {

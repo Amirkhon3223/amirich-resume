@@ -24,8 +24,7 @@ const FRAGMENT = `${FRAGMENT_HEAD}
 in float vPower;
 
 void main() {
-  float dot = smoothstep(0.5, 0.05, length(gl_PointCoord - 0.5));
-  outColor = vec4(vec3(0.90, 0.93, 0.96) * dot * vPower * uPresence, 0.0);
+  outColor = vec4(vec3(0.90, 0.93, 0.96) * spot(0.05) * vPower * uPresence, 0.0);
 }`;
 
 export class Starfield implements SceneActInterface {

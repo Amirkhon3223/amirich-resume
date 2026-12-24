@@ -39,13 +39,13 @@ vec3 morning(vec2 point) {
   sky = mix(sky, vec3(0.16, 0.36, 0.70), smoothstep(0.5, 1.4, height));
   float veil = clouds(vec3(view.x * 2.2 + uTime * 0.03, view.y * 6.0, uTime * 0.02));
   sky = mix(sky, vec3(1.0, 0.90, 0.84), smoothstep(0.48, 0.72, veil) * 0.75);
-  sky += vec3(1.0, 0.82, 0.55) * (exp(-dot(sun, sun) * 26.0) * 0.6 + smoothstep(0.085, 0.075, length(sun)));
+  sky += vec3(1.0, 0.82, 0.55) * (exp(-dot(sun, sun) * 26.0) * 0.6 + 1.0 - smoothstep(0.075, 0.085, length(sun)));
 
   float depth = max(-height, 0.0);
   float waves = clouds(vec3(view.x * 20.0 / (0.10 + depth * 1.6), 9.0 / (0.06 + depth), uTime * 0.7));
   vec3 sea = mix(vec3(0.95, 0.62, 0.48), vec3(0.05, 0.24, 0.36), smoothstep(0.0, 0.34, depth));
   sea *= 0.75 + 0.5 * waves;
-  sea += vec3(1.0, 0.80, 0.55) * smoothstep(0.50, 0.72, waves) * exp(-pow(sun.x / (0.07 + depth * 0.5), 2.0)) * 0.95;
+  sea += vec3(1.0, 0.80, 0.55) * smoothstep(0.50, 0.72, waves) * bell(sun.x / (0.07 + depth * 0.5)) * 0.95;
   return mix(sea, sky, smoothstep(-0.003, 0.003, height));
 }
 
@@ -57,7 +57,7 @@ void main() {
   float open = openness();
   float jamb = (1.0 - smoothstep(0.035, 0.035 + soft, border)) * (1.0 - inside);
   vec3 glow = vec3(1.0, 0.74, 0.56) * exp(-max(border, 0.0) * 7.0) * (1.0 - inside) * 0.30 * open;
-  glow *= smoothstep(0.5, 0.2, border);
+  glow *= 1.0 - smoothstep(0.2, 0.5, border);
   vec3 color = morning(vPoint) * (1.0 + uLight * 0.25) * inside + vec3(0.42, 0.34, 0.31) * jamb * (0.3 + open) + glow;
   outColor = vec4(color * uPresence, max(inside, jamb) * uPresence);
 }`;
@@ -110,7 +110,7 @@ void main() {
   float spread = DOOR.x + vPoint.y * 0.34;
   float softness = 0.02 + vPoint.y * 0.16;
   float beam = 1.0 - smoothstep(spread - softness, spread + softness, abs(vPoint.x + vPoint.y * 0.12));
-  float fade = exp(-vPoint.y * 1.25) * smoothstep(2.2, 1.2, vPoint.y);
+  float fade = exp(-vPoint.y * 1.25) * (1.0 - smoothstep(1.2, 2.2, vPoint.y));
   vec3 color = vec3(1.0, 0.70, 0.50) * beam * fade * openness() * 0.75;
   outColor = vec4(color * uPresence * (1.0 + uLight * 0.4), 0.0);
 }`;

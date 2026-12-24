@@ -14,7 +14,11 @@ import {
 import type { SceneActType } from '../../core/interfaces/scene/scene.type';
 import type { SceneRenderer } from '../../core/scene/scene-renderer';
 
-const MAX_PIXEL_RATIO = 1.5;
+const PIXEL_BUDGET = 9_000_000;
+const SLOW_FRAME = 26;
+const SLOW_FRAMES_LIMIT = 45;
+const QUALITY_STEP = 0.8;
+const MIN_QUALITY = 0.5;
 const MAX_FRAME_SECONDS = 1 / 30;
 
 @Component({
@@ -41,6 +45,8 @@ export class LivingSceneComponent {
   private frame = 0;
   private lastTime = 0;
   private isStill = false;
+  private quality = 1;
+  private slowFrames = 0;
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -97,10 +103,22 @@ export class LivingSceneComponent {
   }
 
   private animate(time: number): void {
-    const seconds = Math.min((time - this.lastTime) / 1000, MAX_FRAME_SECONDS);
+    const elapsed = time - this.lastTime;
+    const seconds = Math.min(elapsed / 1000, MAX_FRAME_SECONDS);
     this.lastTime = time;
+    this.keepSmooth(elapsed);
     this.renderer?.advance(seconds);
     this.frame = requestAnimationFrame((next) => this.animate(next));
+  }
+
+  private keepSmooth(elapsed: number): void {
+    this.slowFrames = elapsed > SLOW_FRAME ? this.slowFrames + 1 : Math.max(this.slowFrames - 1, 0);
+
+    if (this.slowFrames > SLOW_FRAMES_LIMIT && this.quality > MIN_QUALITY) {
+      this.quality *= QUALITY_STEP;
+      this.slowFrames = 0;
+      this.measure();
+    }
   }
 
   private measure(): void {
@@ -110,7 +128,7 @@ export class LivingSceneComponent {
     this.renderer?.setLayout({
       width: bounds.width,
       height: bounds.height,
-      pixelRatio: Math.min(devicePixelRatio, MAX_PIXEL_RATIO),
+      pixelRatio: Math.min(devicePixelRatio, Math.sqrt(PIXEL_BUDGET / (bounds.width * bounds.height))) * this.quality,
       portrait: new DOMRectReadOnly(x - bounds.x, y - bounds.y, width, height),
     });
     this.settleWhenStill();

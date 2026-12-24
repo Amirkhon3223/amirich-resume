@@ -104,7 +104,7 @@ out float vFocus;
 void main() {
   float arrival = 1.0 - exp(-max(uAge - (6.0 - aIndex) * 0.09, 0.0) * 5.0);
   float wave = mod(uAge * 1.1 + 1.0, 8.5);
-  float focus = smoothstep(1.2, 0.0, abs(wave - aIndex - 0.5));
+  float focus = 1.0 - smoothstep(0.0, 1.2, abs(wave - aIndex - 0.5));
   float reach = 1.0 - smoothstep(0.0, 0.9, distance(uPointer, vec2((aIndex - 3.0) * 0.2, 0.0)));
   vFocus = max(focus, reach * 0.7);
   vec3 point = vec3(aCorner * vec2(0.76, 0.475), (aIndex - 3.0) * 0.36);
