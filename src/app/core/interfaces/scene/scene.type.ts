@@ -32,11 +32,18 @@ export type SkillGlyphType =
   | 'sockets'
   | 'tests';
 
-export type SceneCueType = SceneActType | `city:${string}` | `works:${string}` | `tools:${SkillGlyphType}`;
+export type LanguageType = 'english' | 'russian' | 'tajik';
+
+export type SceneCueType =
+  | SceneActType
+  | `city:${string}`
+  | `works:${string}`
+  | `tools:${SkillGlyphType}`
+  | `greetings:${LanguageType}`;
 
 export type CityType = 'newYork' | 'toronto';
 
-export type StorefrontPropType = 'carriage' | 'trees' | 'truck';
+export type InteriorType = 'classroom' | 'storage';
 
 export type PointType = readonly [x: number, y: number, z?: number];
 

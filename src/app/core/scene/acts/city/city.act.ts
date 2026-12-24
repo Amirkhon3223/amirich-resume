@@ -1,13 +1,13 @@
 import type { SceneActInterface, SceneFrameInterface } from '../../../interfaces/scene/scene.interfaces';
-import type { CityType, UniformType } from '../../../interfaces/scene/scene.type';
+import type { CityType } from '../../../interfaces/scene/scene.type';
 import { Mesh } from '../../gl/mesh';
 import { Program } from '../../gl/program';
 import { box, createSolid, lathe } from '../../gl/solid';
 import { Texture } from '../../gl/texture';
 import { Veil } from '../../gl/veil';
 import { CityCamera } from './city-camera';
-import { FACADE, StorefrontPlaces, planCity } from './city-plan';
-import type { StorefrontPlaceInterface } from './city-plan';
+import { CityPlaces, FACADE, planCity } from './city-plan';
+import type { CityPlaceInterface } from './city-plan';
 import {
   BUILDING_FRAGMENT,
   BUILDING_VERTEX,
@@ -18,7 +18,14 @@ import {
   TOWER_FRAGMENT,
   TOWER_VERTEX,
 } from './city.shaders';
+import { Foliage } from './foliage';
+import { Halos } from './halos';
+import { ModelPainter } from './model-painter';
+import type { UniformsType } from './model-painter';
+import { ModelShelf } from './model-shelf';
+import { ParkScene } from './park.scene';
 import { ATLAS_HEIGHT, AWNING_HEIGHT, FACADE_SIZE, paintStorefront } from './storefront.paint';
+import { StreetLife } from './street-life';
 
 interface CityModelInterface {
   readonly name: CityType;
@@ -26,15 +33,16 @@ interface CityModelInterface {
   stand: number;
 }
 
-type UniformsType = Readonly<Record<string, UniformType>>;
-
 const REBUILD_SPEED = 3.4;
 const PAINT_AFTER = 1.2;
 const GROUND_FLOOR = 0.0345;
 const AWNING = { reach: 0.017, drop: 0.006, valance: 0.0032, halfWidth: 0.0465 } as const;
-const PROP_DISTANCE = 0.03;
-const PROP_INSET = 12;
 const VALANCE_SHARE = 0.56;
+const STREET_LAMP = [0.45, 0.8, -0.62] as const;
+const PARK = 'carriage';
+const PARK_ZOOM = { from: 0.86, to: 0.985 } as const;
+const PARK_FADE = 3.2;
+const STREET_ZOOM = 0.45;
 
 const quad = (
   halfWidth: number,
@@ -56,7 +64,6 @@ const quad = (
 const createShop = (gl: WebGL2RenderingContext): Mesh => {
   const fold = FACADE_SIZE + AWNING_HEIGHT * VALANCE_SHARE;
   const lip = GROUND_FLOOR - AWNING.drop;
-  const propHeight = ((ATLAS_HEIGHT - FACADE_SIZE - AWNING_HEIGHT) / FACADE_SIZE) * FACADE;
   const quads = [
     quad(FACADE / 2, [FACADE, 0], [0, 0], [0, FACADE_SIZE]),
     quad(AWNING.halfWidth, [GROUND_FLOOR, -0.0002], [lip, -AWNING.reach], [FACADE_SIZE, fold], [0, 1]),
@@ -67,7 +74,6 @@ const createShop = (gl: WebGL2RenderingContext): Mesh => {
       [fold, FACADE_SIZE + AWNING_HEIGHT],
       [1, 1],
     ),
-    quad(FACADE / 2, [propHeight, -PROP_DISTANCE], [0, -PROP_DISTANCE], [FACADE_SIZE + AWNING_HEIGHT + PROP_INSET, ATLAS_HEIGHT]),
   ];
 
   return new Mesh(gl, gl.TRIANGLES, [
@@ -108,11 +114,16 @@ export class CityAct implements SceneActInterface {
   private readonly shop: Mesh;
   private readonly tower: Mesh;
   private readonly cities: readonly CityModelInterface[];
-  private readonly atlases = new Map<StorefrontPlaceInterface, Texture>();
+  private readonly atlases = new Map<CityPlaceInterface, Texture>();
   private readonly camera = new CityCamera();
   private readonly veil: Veil;
+  private readonly shelf: ModelShelf;
+  private readonly park: ParkScene;
+  private readonly street: StreetLife;
 
-  private visited?: StorefrontPlaceInterface;
+  private visited?: CityPlaceInterface;
+  private visitedName = '';
+  private parkShare = 0;
 
   constructor(private readonly gl: WebGL2RenderingContext) {
     this.buildingProgram = new Program(gl, BUILDING_VERTEX, BUILDING_FRAGMENT);
@@ -127,27 +138,56 @@ export class CityAct implements SceneActInterface {
       { name: 'newYork', buildings: createBuildings(gl, 'newYork'), stand: 1 },
       { name: 'toronto', buildings: createBuildings(gl, 'toronto'), stand: 0 },
     ];
+    this.shelf = new ModelShelf(gl);
+    const kit = [new ModelPainter(gl), this.shelf, new Halos(gl), new Foliage(gl)] as const;
+    this.park = new ParkScene(gl, ...kit);
+    this.street = new StreetLife(gl, ...kit);
   }
 
   public draw(frame: SceneFrameInterface): void {
-    const { gl } = this;
-    const { uniforms, detail = '', turn, time, age, seconds, isStill } = frame;
-    const goal = StorefrontPlaces[detail];
-    this.visited = goal ?? this.visited;
-    this.paintAtlases(goal, age);
-    this.camera.follow(goal, time, seconds, isStill);
-    this.rebuild(goal?.storefront.city ?? 'newYork', seconds, isStill);
+    const { detail = '', time, age, seconds, isStill } = frame;
+    const goal = CityPlaces[detail];
 
-    const { x = 0, front = 0 } = this.visited ?? {};
+    if (goal) {
+      this.visited = goal;
+      this.visitedName = detail;
+    }
+
+    this.prepare(goal, age);
+    this.camera.follow(goal, time, seconds, isStill);
+    this.rebuild(goal?.city ?? 'newYork', seconds, isStill);
+    this.fadePark(detail === PARK, seconds, isStill);
+
+    if (this.parkShare < 0.995) {
+      this.drawCity(frame);
+    }
+
+    if (this.parkShare > 0.005) {
+      this.park.draw(frame, this.parkShare);
+    }
+
+    this.veil.draw(frame, Math.min(this.camera.zoom * 3, 1));
+  }
+
+  private drawCity({ uniforms, turn, time }: SceneFrameInterface): void {
+    const { gl, visited } = this;
+    const { x = 0, front = 0 } = visited ?? {};
     const city: UniformsType = {
       ...uniforms,
       ...this.camera.uniforms(turn),
       uShop: [x, front],
       uToronto: this.cities[1].stand,
+      uLamp: STREET_LAMP,
+    };
+    const drawLife = (isMirrored: boolean): void => {
+      if (visited && this.camera.zoom > STREET_ZOOM) {
+        this.street.draw(this.visitedName, visited, city, time, isMirrored);
+      }
     };
 
     gl.enable(gl.DEPTH_TEST);
     this.drawShops(city, 1);
+    drawLife(true);
     gl.disable(gl.DEPTH_TEST);
     gl.clear(gl.DEPTH_BUFFER_BIT);
 
@@ -167,13 +207,19 @@ export class CityAct implements SceneActInterface {
         }
       });
     this.drawShops(city, 0);
+    drawLife(false);
     gl.disable(gl.DEPTH_TEST);
-    this.veil.draw(frame, Math.min(this.camera.zoom * 3, 1));
+  }
+
+  private fadePark(isParkCalled: boolean, seconds: number, isStill: boolean): void {
+    const { from, to } = PARK_ZOOM;
+    const goal = isParkCalled ? Math.min(Math.max((this.camera.zoom - from) / (to - from), 0), 1) : 0;
+    this.parkShare = isStill ? goal : goal + (this.parkShare - goal) * Math.exp(-PARK_FADE * seconds);
   }
 
   private drawShops(city: UniformsType, uMirror: number): void {
     this.atlases.forEach((atlas, place) => {
-      const uStand = this.cities.find(({ name }) => name === place.storefront.city)!.stand;
+      const uStand = this.cities.find(({ name }) => name === place.city)!.stand;
 
       if (uStand > 0.01) {
         const isVisited = place === this.visited;
@@ -197,13 +243,14 @@ export class CityAct implements SceneActInterface {
     });
   }
 
-  private paintAtlases(goal: StorefrontPlaceInterface | undefined, age: number): void {
-    const next = [goal, ...(age > PAINT_AFTER ? Object.values(StorefrontPlaces) : [])].find(
-      (place) => place && !this.atlases.has(place),
-    );
+  private prepare(goal: CityPlaceInterface | undefined, age: number): void {
+    const places = [goal, ...(age > PAINT_AFTER ? Object.values(CityPlaces) : [])];
+    const next = places.find((place) => place?.storefront && !this.atlases.has(place));
 
-    if (next) {
+    if (next?.storefront) {
       this.atlases.set(next, new Texture(this.gl, paintStorefront(next.storefront)));
+    } else if (age > PAINT_AFTER) {
+      this.shelf.prepareNext();
     }
   }
 }

@@ -12,7 +12,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import type { SceneActType, SceneCueType } from '../../core/interfaces/scene/scene.type';
+import type { SceneCueType } from '../../core/interfaces/scene/scene.type';
 import type { SceneImageInterface } from '../../core/interfaces/scene/scene.interfaces';
 import type { SceneRenderer } from '../../core/scene/scene-renderer';
 

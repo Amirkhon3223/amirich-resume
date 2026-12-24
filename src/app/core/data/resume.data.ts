@@ -80,7 +80,11 @@ export const ResumeEntries: readonly ResumeEntryInterface[] = [
   {
     label: 'Languages',
     cue: 'greetings',
-    headline: [{ text: 'English, Russian, Tajik' }],
+    headline: listed([
+      { text: 'English', cue: 'greetings:english' },
+      { text: 'Russian', cue: 'greetings:russian' },
+      { text: 'Tajik', cue: 'greetings:tajik' },
+    ]),
   },
   {
     label: 'Open to',

@@ -1,19 +1,8 @@
 import { FRAGMENT_HEAD, VERTEX_HEAD } from '../../gl/glsl';
-import { BLOCK, PARK, SHORE } from './city-plan';
+import { BLOCK, PARK, SHORE, STREET } from './city-plan';
+import { CITY_VIEW } from './city-view.shader';
 
 const TOWER_Z = 6 * BLOCK;
-
-const CITY_VIEW = `
-uniform vec3 uAim;
-uniform vec2 uShot;
-uniform float uRange;
-uniform float uFocal;
-uniform float uZoom;
-
-vec4 cityView(vec3 point) {
-  return shoot(point, uAim, uShot, uRange, uFocal);
-}
-`;
 
 export const BUILDING_VERTEX = `${VERTEX_HEAD}${CITY_VIEW}
 layout(location = 0) in vec3 aPosition;
@@ -24,6 +13,7 @@ out vec3 vWall;
 out vec3 vNormal;
 flat out float vSeed;
 uniform float uStand;
+uniform vec2 uShop;
 
 void main() {
   float reach = length(aPlace.xy);
@@ -32,8 +22,8 @@ void main() {
   vec2 way = camera - uAim.xz;
   float along = clamp(dot(aPlace.xy - uAim.xz, way) / dot(way, way), 0.0, 1.0);
   float aside = distance(aPlace.xy, uAim.xz + way * along);
-  float isFront = step(0.07, dot(aPlace.xy - uAim.xz, normalize(way)));
-  float parting = isFront * (1.0 - smoothstep(0.14, 0.22, aside)) * smoothstep(0.25, 0.7, uZoom);
+  float isFront = step(aPlace.y, uShop.y - 0.03);
+  float parting = isFront * (1.0 - smoothstep(0.19, 0.27, aside)) * smoothstep(0.25, 0.7, uZoom);
   float height = aPlace.z * rise * uPresence * uStand * (1.0 - parting);
   vec3 point = vec3(aPlace.x, 0.0, aPlace.y) + vec3(aPosition.x * aSize.x, aPosition.y * height, aPosition.z * aSize.y) * step(0.0005, height);
   vWall = point;
@@ -112,15 +102,18 @@ void main() {
   float glints = smoothstep(0.66, 0.86, noise(vec3(vGround.x * 30.0, vGround.y * 120.0, uTime * 0.7)));
   color = mix(color, vec3(0.020, 0.050, 0.095) + vec3(0.75, 0.62, 0.45) * glints * 0.34, isLake);
 
-  float road = max(street.x, street.y);
+  float away = (uShop.y - vGround.y) / ${STREET.metre};
+  float road = smoothstep(0.05, 0.0, abs(away - ${STREET.middle.toFixed(1)}) - ${STREET.halfWidth.toFixed(1)});
+  road = max(road, smoothstep(0.428, 0.432, street.x));
   float wear = noise(vec3(vGround * 420.0, 3.0)) * 0.6 + noise(vec3(vGround * 1400.0, 5.0)) * 0.4;
   float puddles = smoothstep(0.42, 0.62, noise(vec3(vGround * vec2(60.0, 130.0), 9.0)));
   vec3 pavement = vec3(0.115, 0.112, 0.112) * (0.65 + wear * 0.5);
   pavement *= 0.72 + 0.28 * smoothstep(0.02, 0.07, abs(fract(vGround.x * 90.0) - 0.5));
-  vec3 asphalt = vec3(0.030, 0.034, 0.042) * (0.7 + wear * 0.7);
-  float dashes = step(0.492, road) * step(0.45, fract(vGround.x * 26.0));
-  vec3 closeUp = mix(pavement, asphalt, smoothstep(0.428, 0.432, road));
-  closeUp += vec3(0.20, 0.19, 0.17) * bell((road - 0.43) * 260.0) + vec3(0.42, 0.34, 0.12) * dashes;
+  vec3 asphalt = vec3(0.034, 0.038, 0.047) * (0.7 + wear * 0.7);
+  float dashes = smoothstep(0.08, 0.05, abs(away - ${STREET.middle.toFixed(1)})) * step(0.45, fract(vGround.x * 26.0));
+  float curb = bell((abs(away - ${STREET.middle.toFixed(1)}) - ${(STREET.halfWidth + 0.12).toFixed(2)}) * 7.0) * (1.0 - smoothstep(0.42, 0.43, street.x));
+  vec3 closeUp = mix(pavement, asphalt, road);
+  closeUp += vec3(0.20, 0.19, 0.17) * curb + vec3(0.42, 0.34, 0.12) * dashes;
   closeUp += vec3(0.30, 0.17, 0.07) * exp(-distance(vGround, uShop) * 17.0);
   float close = smoothstep(0.62, 0.95, uZoom);
   color = mix(color, closeUp, close);

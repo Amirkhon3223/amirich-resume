@@ -1,13 +1,13 @@
 import type { ScenePointerInterface } from '../../../interfaces/scene/scene.interfaces';
 import type { UniformType } from '../../../interfaces/scene/scene.type';
-import type { StorefrontPlaceInterface } from './city-plan';
+import type { CityPlaceInterface } from './city-plan';
 
 type ShotType = readonly number[];
 
 const STIFFNESS = 2.7;
 const FAR = { aim: [0, 0.5, 0], range: 7, focal: 7, pitch: 0.31 } as const;
-const NEAR = { height: 0.044, range: 0.17, focal: 3.1, pitch: 0.05 } as const;
-const RANGE_SPAN = Math.log(FAR.range / NEAR.range);
+const NEAR_RANGE = 0.18;
+const RANGE_SPAN = Math.log(FAR.range / NEAR_RANGE);
 const SPIN = 0.07;
 const CLIMB = 0.62;
 
@@ -19,7 +19,7 @@ export class CityCamera {
     return Math.min(Math.max((Math.log(FAR.range) - this.shot[3]) / RANGE_SPAN, 0), 1);
   }
 
-  public follow(place: StorefrontPlaceInterface | undefined, time: number, seconds: number, isStill: boolean): void {
+  public follow(place: CityPlaceInterface | undefined, time: number, seconds: number, isStill: boolean): void {
     const goal = place ? this.near(place) : this.far(time);
 
     if (isStill) {
@@ -48,16 +48,16 @@ export class CityCamera {
     };
   }
 
-  private near({ x, front }: StorefrontPlaceInterface): ShotType {
-    const yaw = this.shot[5];
-    const lap = Math.round((yaw - Math.PI) / (Math.PI * 2)) * Math.PI * 2;
-    return [x, NEAR.height, front, Math.log(NEAR.range), NEAR.focal, lap + Math.PI, NEAR.pitch];
+  private near({ shot }: CityPlaceInterface): ShotType {
+    return [...shot.aim, Math.log(shot.range), shot.focal, this.nearestLap(shot.yaw), shot.pitch];
   }
 
   private far(time: number): ShotType {
+    return [...FAR.aim, Math.log(FAR.range), FAR.focal, this.nearestLap(time * SPIN), FAR.pitch];
+  }
+
+  private nearestLap(yaw: number): number {
     const lap = Math.PI * 2;
-    const yaw = time * SPIN;
-    const nearest = yaw + Math.round((this.shot[5] - yaw) / lap) * lap;
-    return [...FAR.aim, Math.log(FAR.range), FAR.focal, nearest, FAR.pitch];
+    return yaw + Math.round((this.shot[5] - yaw) / lap) * lap;
   }
 }

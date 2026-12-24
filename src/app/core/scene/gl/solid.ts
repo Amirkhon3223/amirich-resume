@@ -1,7 +1,7 @@
 import type { ColorType, PointType } from '../../interfaces/scene/scene.type';
 import { Mesh } from './mesh';
 
-interface ShapeInterface {
+export interface ShapeInterface {
   readonly positions: readonly number[];
   readonly normals: readonly number[];
   readonly indices: readonly number[];
@@ -92,6 +92,55 @@ export const slab = (width: number, height: number, radius: number, depth: numbe
     indices: [...cap(0), ...rim, ...cap(count * 3)],
   };
 };
+
+export const loft = (
+  sections: readonly (readonly [x: number, top: number, bottom: number])[],
+  halfWidth: number,
+): ShapeInterface => {
+  const positions: number[] = [];
+  const normals: number[] = [];
+  const indices: number[] = [];
+  const face = (corners: readonly PointType[], normal: PointType): void => {
+    indices.push(...quadIndices(positions.length / 3));
+    positions.push(...corners.flatMap(([x, y, z = 0]) => [x, y, z]));
+    normals.push(...corners.flatMap(() => [normal[0], normal[1], normal[2] ?? 0]));
+  };
+  const strip = (from: readonly [number, number], to: readonly [number, number], way: number): void => {
+    const length = Math.hypot(to[0] - from[0], to[1] - from[1]) || 1;
+    face(
+      [from, to].flatMap(([x, y]) => [-1, 1].map((side) => [x, y, side * halfWidth] as const)),
+      [(-way * (to[1] - from[1])) / length, (way * (to[0] - from[0])) / length, 0],
+    );
+  };
+
+  sections.slice(1).forEach(([x, top, bottom], index) => {
+    const [beforeX, beforeTop, beforeBottom] = sections[index];
+    strip([beforeX, beforeTop], [x, top], 1);
+    strip([beforeX, beforeBottom], [x, bottom], -1);
+    [-1, 1].forEach((side) =>
+      face(
+        [[beforeX, beforeBottom], [x, bottom], [beforeX, beforeTop], [x, top]].map(
+          ([pointX, y]) => [pointX, y, side * halfWidth] as const,
+        ),
+        [0, 0, side],
+      ),
+    );
+  });
+  const [first, last] = [sections[0], sections[sections.length - 1]];
+  strip([first[0], first[2]], [first[0], first[1]], 1);
+  strip([last[0], last[1]], [last[0], last[2]], 1);
+
+  return { positions, normals, indices };
+};
+
+const mapPoints = (values: readonly number[], change: (point: PointType) => PointType): number[] =>
+  values.flatMap((_, index) => (index % 3 ? [] : change([values[index], values[index + 1], values[index + 2]]).map((value) => value ?? 0)));
+
+export const reshape = (shape: ShapeInterface, change: (point: PointType) => PointType): ShapeInterface => ({
+  ...shape,
+  positions: mapPoints(shape.positions, change),
+  normals: mapPoints(shape.normals, change),
+});
 
 export const createSolid = (gl: WebGL2RenderingContext, parts: readonly SolidPartInterface[]): Mesh => {
   const positions: number[] = [];

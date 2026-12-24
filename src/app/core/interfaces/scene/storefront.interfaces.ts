@@ -1,4 +1,4 @@
-import type { CityType, StorefrontPropType } from './scene.type';
+import type { CityType, InteriorType } from './scene.type';
 
 export interface StorefrontInterface {
   readonly city: CityType;
@@ -12,5 +12,10 @@ export interface StorefrontInterface {
     readonly awning: string;
     readonly stripe: string;
   };
-  readonly prop: StorefrontPropType;
+  readonly interior: InteriorType;
+  readonly view: {
+    readonly aim: readonly [x: number, height: number, away: number];
+    readonly range: number;
+    readonly yaw: number;
+  };
 }

@@ -1,6 +1,6 @@
 import { SkillIcons } from '../data/skill-icons.data';
 import type { GlyphInterface } from '../interfaces/scene/scene.interfaces';
-import type { ColorType, SkillGlyphType } from '../interfaces/scene/scene.type';
+import type { ColorType, LanguageType, SkillGlyphType } from '../interfaces/scene/scene.type';
 import { boldFont } from './gl/paint';
 
 const WORD_SIZE = 100;
@@ -179,7 +179,7 @@ export const SkillSlides: readonly SkillGlyphType[] = [
   'aws',
 ];
 
-export const GreetingGlyphs: Readonly<Record<string, GlyphInterface>> = {
+export const GreetingGlyphs: Readonly<Record<LanguageType, GlyphInterface>> = {
   english: word('Hello', [0.62, 0.84, 1]),
   russian: word('Привет', [1, 0.66, 0.5]),
   tajik: word('Салом', MINT),

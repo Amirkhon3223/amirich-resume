@@ -1,16 +1,13 @@
 import type { StorefrontInterface } from '../../../interfaces/scene/storefront.interfaces';
-import type { StorefrontPropType } from '../../../interfaces/scene/scene.type';
+import type { InteriorType } from '../../../interfaces/scene/scene.type';
 import { fillLine, paintCanvas } from '../../gl/paint';
-import { randomValues } from '../../random-values';
 
 export const FACADE_SIZE = 1536;
 export const AWNING_HEIGHT = 256;
-export const PROP_HEIGHT = 640;
-export const ATLAS_HEIGHT = FACADE_SIZE + AWNING_HEIGHT + PROP_HEIGHT;
+export const ATLAS_HEIGHT = FACADE_SIZE + AWNING_HEIGHT;
 
 const SIGN = { top: 742, height: 236, margin: 84 };
 const GROUND = 1010;
-const LEAVES = 420;
 const WARM = ['#ffe2ab', '#f0a552', '#7a3f1c'] as const;
 
 const glow = (context: CanvasRenderingContext2D, x: number, y: number, radius: number, color: string, power = 1): void => {
@@ -127,18 +124,47 @@ const paintSign = (context: CanvasRenderingContext2D, { sign, colors }: Storefro
   });
 };
 
-const paintGroundFloor = (context: CanvasRenderingContext2D): void => {
+type InteriorPainterType = (context: CanvasRenderingContext2D, x: number) => void;
+
+const interiors: Readonly<Record<InteriorType, InteriorPainterType>> = {
+  classroom: (context, x) => {
+    context.fillStyle = '#f7fbfa';
+    context.fillRect(x + 48, GROUND + 144, 334, 128);
+    context.strokeStyle = '#5b4632';
+    context.lineWidth = 8;
+    context.strokeRect(x + 48, GROUND + 144, 334, 128);
+    context.fillStyle = '#17706e';
+    fillLine(context, x < FACADE_SIZE / 2 ? 'I am, you are' : 'Business English', { x: x + 215, y: GROUND + 208, width: 280, size: 46, weight: 700 });
+    context.fillStyle = 'rgba(38, 20, 10, 0.88)';
+    [0, 1, 2, 3].forEach((seat) => {
+      const center = x + 62 + seat * 102;
+      context.beginPath();
+      context.arc(center, GROUND + 348, 25, 0, Math.PI * 2);
+      context.fill();
+      context.beginPath();
+      context.roundRect(center - 40, GROUND + 378, 80, 150, 30);
+      context.fill();
+    });
+  },
+  storage: (context, x) => {
+    [[24, 0, 120], [150, 0, 96], [254, 0, 142], [40, 122, 92], [262, 144, 104], [140, 98, 84]].forEach(([left, up, size]) => {
+      const top = FACADE_SIZE - 78 - up - size;
+      context.fillStyle = '#8a5a2c';
+      context.fillRect(x + left, top, size, size);
+      context.fillStyle = 'rgba(255, 226, 170, 0.5)';
+      context.fillRect(x + left + size * 0.42, top, size * 0.16, size);
+      context.strokeStyle = 'rgba(40, 20, 6, 0.7)';
+      context.lineWidth = 4;
+      context.strokeRect(x + left, top, size, size);
+    });
+  },
+};
+
+const paintGroundFloor = (context: CanvasRenderingContext2D, paintInterior: InteriorPainterType): void => {
   const height = FACADE_SIZE - GROUND;
   [96, 1010].forEach((x) => {
     pane(context, x, GROUND + 60, 430, height - 150);
-    context.fillStyle = 'rgba(40, 18, 6, 0.55)';
-    [0, 1, 2].forEach((shelf) => {
-      context.fillRect(x + 20, GROUND + 200 + shelf * 80, 390, 7);
-      [0, 1, 2, 3, 4, 5, 6].forEach((item) => {
-        const tall = 24 + ((item * 17 + shelf * 23 + x) % 34);
-        context.fillRect(x + 34 + item * 54, GROUND + 200 + shelf * 80 - tall, 34, tall);
-      });
-    });
+    paintInterior(context, x);
     context.fillStyle = '#0c0d0f';
     context.fillRect(x + 210, GROUND + 60, 10, height - 150);
     shine(context, x, GROUND + 60, 430, height - 150);
@@ -190,133 +216,11 @@ const paintAwning = (context: CanvasRenderingContext2D, { awning, colors }: Stor
   });
 };
 
-const wheel = (context: CanvasRenderingContext2D, x: number, y: number, radius: number, spokes: number): void => {
-  context.beginPath();
-  context.arc(x, y, radius, 0, Math.PI * 2);
-  Array.from({ length: spokes }).forEach((_, spoke) => {
-    const angle = (spoke / spokes) * Math.PI * 2;
-    context.moveTo(x, y);
-    context.lineTo(x + Math.cos(angle) * radius, y + Math.sin(angle) * radius);
-  });
-  context.stroke();
-};
-
-const lamp = (context: CanvasRenderingContext2D, x: number): void => {
-  context.fillStyle = '#0a0c0f';
-  context.fillRect(x - 7, 70, 14, 570);
-  context.fillRect(x - 18, 580, 36, 60);
-  context.beginPath();
-  context.roundRect(x - 26, 24, 52, 60, 12);
-  context.fill();
-  context.fillStyle = '#fff2cf';
-  context.beginPath();
-  context.roundRect(x - 18, 32, 36, 44, 8);
-  context.fill();
-  glow(context, x, 54, 150, '#ffd991', 0.8);
-};
-
-const props: Readonly<Record<StorefrontPropType, (context: CanvasRenderingContext2D) => void>> = {
-  carriage: (context) => {
-    lamp(context, 1440);
-    context.fillStyle = '#f3efe6';
-    context.beginPath();
-    context.moveTo(96, 400);
-    context.bezierCurveTo(100, 520, 200, 540, 300, 530);
-    context.bezierCurveTo(400, 540, 440, 500, 470, 440);
-    context.lineTo(540, 440);
-    context.lineTo(540, 410);
-    context.lineTo(440, 400);
-    context.bezierCurveTo(400, 470, 330, 450, 300, 400);
-    context.closePath();
-    context.fill();
-    context.fillStyle = '#8c1f2b';
-    context.beginPath();
-    context.moveTo(84, 410);
-    context.bezierCurveTo(60, 260, 130, 190, 260, 196);
-    context.bezierCurveTo(210, 250, 200, 330, 214, 410);
-    context.closePath();
-    context.fill();
-    context.fillRect(214, 392, 170, 30);
-    context.strokeStyle = '#f0d9a6';
-    context.lineWidth = 9;
-    wheel(context, 176, 530, 98, 12);
-    wheel(context, 452, 556, 72, 10);
-    context.lineWidth = 7;
-    context.beginPath();
-    context.moveTo(520, 500);
-    context.lineTo(640, 470);
-    context.stroke();
-    context.fillStyle = '#fff0c2';
-    context.beginPath();
-    context.roundRect(396, 330, 26, 40, 6);
-    context.fill();
-    glow(context, 409, 350, 110, '#ffd991', 0.85);
-  },
-  trees: (context) => {
-    const random = randomValues(LEAVES * 3);
-    [120, 1416].forEach((x) => {
-      context.fillStyle = '#15181c';
-      context.beginPath();
-      context.roundRect(x - 62, 520, 124, 120, 10);
-      context.fill();
-      context.fillStyle = '#3a2c20';
-      context.fillRect(x - 8, 340, 16, 190);
-      Array.from({ length: LEAVES }).forEach((_, leaf) => {
-        const [turn, reach, tone] = random.subarray(leaf * 3, leaf * 3 + 3);
-        const shade = 22 + tone * 52;
-        const distance = Math.sqrt(reach) * 118;
-        context.fillStyle = `rgb(${shade}, ${shade + 48}, ${shade + 10})`;
-        context.beginPath();
-        context.arc(x + Math.cos(turn * 6.28) * distance * 0.84, 280 + Math.sin(turn * 6.28) * distance, 7 + tone * 7, 0, Math.PI * 2);
-        context.fill();
-      });
-    });
-    lamp(context, 300);
-  },
-  truck: (context) => {
-    lamp(context, 1440);
-    context.fillStyle = '#eef2f6';
-    context.beginPath();
-    context.roundRect(20, 180, 500, 370, 12);
-    context.fill();
-    context.fillStyle = '#c40d23';
-    context.fillRect(20, 486, 500, 18);
-    context.fillStyle = '#06254f';
-    fillLine(context, 'MERIDIAN', { x: 270, y: 320, width: 420, size: 92 });
-    context.fillStyle = '#c40d23';
-    fillLine(context, 'MOVING SERVICES', { x: 270, y: 396, width: 360, size: 44, weight: 700 });
-    context.fillStyle = '#0a2f63';
-    context.beginPath();
-    [[532, 280], [622, 280], [676, 400], [700, 420], [700, 556], [532, 556]].forEach(([x, y]) => context.lineTo(x, y));
-    context.fill();
-    context.fillStyle = '#9fc4e6';
-    context.beginPath();
-    [[556, 304], [610, 304], [648, 396], [556, 396]].forEach(([x, y]) => context.lineTo(x, y));
-    context.fill();
-    context.fillStyle = '#0b0d10';
-    context.fillRect(20, 548, 680, 20);
-    [130, 240, 616].forEach((x) => {
-      context.fillStyle = '#07080a';
-      context.beginPath();
-      context.arc(x, 580, 54, 0, Math.PI * 2);
-      context.fill();
-      context.fillStyle = '#aab4bf';
-      context.beginPath();
-      context.arc(x, 580, 25, 0, Math.PI * 2);
-      context.fill();
-    });
-    glow(context, 700, 490, 120, '#fff1c9', 0.9);
-  },
-};
-
 export const paintStorefront = (storefront: StorefrontInterface): HTMLCanvasElement =>
   paintCanvas(FACADE_SIZE, ATLAS_HEIGHT, (context) => {
     paintWall(context, storefront.colors.wall);
     paintUpperWindows(context);
-    paintGroundFloor(context);
+    paintGroundFloor(context, interiors[storefront.interior]);
     paintSign(context, storefront);
     paintAwning(context, storefront);
-    context.translate(0, FACADE_SIZE + AWNING_HEIGHT);
-    context.clearRect(0, 0, FACADE_SIZE, PROP_HEIGHT);
-    props[storefront.prop](context);
   });
