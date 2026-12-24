@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signa
 import { RouterLink } from '@angular/router';
 import { StageLayoutComponent } from '../../components/stage-layout/stage-layout.component';
 import { Works } from '../../core/data/projects.data';
+import { PortfolioGraph } from '../../core/data/structured-data';
 import type { SceneImageInterface } from '../../core/interfaces/scene/scene.interfaces';
 import type { SceneCueType } from '../../core/interfaces/scene/scene.type';
 import { PageMetaService } from '../../core/services/page-meta.service';
@@ -33,10 +34,12 @@ export class PortfolioComponent {
 
   constructor() {
     inject(PageMetaService).apply({
-      title: 'Portfolio | Amirkhon (Amirich) Isomadinov',
+      title: 'Portfolio of Amirkhon Isomadinov | Engineer Open to Offers',
       description:
-        'Websites, booking flows and CRM systems built by Amirkhon Isomadinov: LexFlow, Central Park City Tours, NYIEB, Meridian Moving, HypeInNYC, Oogway Comics and more.',
+        `${Works.length} websites by Amirkhon (Amirich) Isomadinov, most of them built with React. New York software engineer, open to offers: remote, full-time or contract.`,
       path: '/portfolio',
+      image: { path: '/assets/images/og-portfolio.jpg', alt: 'Websites built by Amirich Isomadinov' },
+      graph: PortfolioGraph,
     });
     followReadingLine(this.rows, (index) => this.selected.set(Math.min(Math.max(index, 0), Works.length - 1)));
   }

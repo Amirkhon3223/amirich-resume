@@ -4,7 +4,7 @@ import type { SceneCueType } from '../interfaces/scene/scene.type';
 import { WorkLinks } from './projects.data';
 import { SkillGroups, TopSkills } from './skills.data';
 
-const { company, contacts } = SiteConfig;
+const { availability, company, contacts } = SiteConfig;
 
 const NASA_WINNERS_PAGE =
   'https://science.nasa.gov/directorates/smd/2023-nasa-international-space-apps-challenge-announces-10-global-winners/';
@@ -89,7 +89,8 @@ export const ResumeEntries: readonly ResumeEntryInterface[] = [
   {
     label: 'Open to',
     cue: 'desk',
-    headline: [{ text: 'Remote, full-time or contract work' }],
+    headline: [{ text: `Offers for ${availability}` }],
+    action: { text: 'Send me an offer', href: contacts.linkedIn.href },
   },
   {
     label: 'Contact',
