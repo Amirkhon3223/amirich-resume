@@ -16,7 +16,13 @@
       @for (fact of facts; track fact.label) {
         <div class="grid gap-1 border-b border-line py-6 sm:grid-cols-[10rem_1fr]">
           <dt class="text-muted">{{ fact.label }}</dt>
-          <dd class="text-lg font-medium">{{ fact.value }}</dd>
+          <dd class="text-lg font-medium">
+            @if (fact.href; as href) {
+              <a [href]="href" target="_blank" rel="noopener" class="text-accent hover:underline">{{ fact.value }}</a>
+            } @else {
+              {{ fact.value }}
+            }
+          </dd>
         </div>
       }
     </dl>

@@ -29,6 +29,11 @@ export const Expertise: readonly ExpertiseInterface[] = [
 
 export const Facts: readonly FactInterface[] = [
   { label: 'Full name', value: SiteConfig.fullName },
+  {
+    label: 'Company',
+    value: `Owner of ${SiteConfig.company.label}`,
+    href: SiteConfig.company.href,
+  },
   { label: 'Experience', value: '7+ years in software development' },
   { label: 'Based in', value: SiteConfig.location },
   { label: 'Languages', value: 'English, Russian, Tajik' },

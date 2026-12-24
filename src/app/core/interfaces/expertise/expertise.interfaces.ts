@@ -7,4 +7,5 @@ export interface ExpertiseInterface {
 export interface FactInterface {
   readonly label: string;
   readonly value: string;
+  readonly href?: string;
 }

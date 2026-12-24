@@ -1,6 +1,9 @@
 <section class="panel-accent hero" aria-labelledby="hero-heading">
   <div class="container-page hero__content">
-    <p class="mb-5 text-lg text-white/85">{{ site.role }}, {{ site.location }}</p>
+    <p class="mb-5 text-lg text-white/85">
+      {{ site.role }}, owner of
+      <a [href]="site.company.href" target="_blank" rel="noopener" class="whitespace-nowrap font-medium text-white underline decoration-white/50 underline-offset-4 hover:decoration-white">{{ site.company.label }}</a>
+    </p>
     <h1 id="hero-heading" class="text-display font-semibold">{{ site.name }}</h1>
     <p class="mt-6 max-w-md text-lg leading-relaxed text-white/90">
       I build CRM and ERP systems, booking flows and client websites with Angular, React, TypeScript and Go

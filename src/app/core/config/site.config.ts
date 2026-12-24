@@ -11,7 +11,7 @@ export const SiteConfig = {
   fullName: 'Amirkhon Isomadinov',
   role: 'Software engineer',
   location: 'New York, USA',
-  company: { label: 'Amirich company', href: 'https://amirich.org' } satisfies NavLinkInterface,
+  company: { label: 'Amirich LLC', href: 'https://amirich.org' } satisfies NavLinkInterface,
   telegram,
   socials: [
     telegram,
