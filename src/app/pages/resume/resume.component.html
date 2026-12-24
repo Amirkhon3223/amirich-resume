@@ -1,4 +1,18 @@
-<main>
-  <app-resume-sheet #sheet />
+<app-living-scene class="scene" [shape]="shape()" [isLit]="isLit()" />
+
+<main class="sheet">
+  <header class="intro">
+    <h1 class="name">Amirich Isomadinov</h1>
+    <p class="role">Software engineer in New York</p>
+  </header>
+
+  <app-resume-table [(shape)]="shape" (pointerleave)="shape.set('portrait')" />
+
+  <nav class="actions" aria-label="Page actions">
+    <a class="action" routerLink="/portfolio">Portfolio</a>
+    <button type="button" class="action" (click)="print()">Save as PDF</button>
+    <button type="button" class="action" (click)="toggleLight()">
+      <span class="key" aria-hidden="true">Esc</span>{{ isLit() ? 'Turn off the light' : 'Turn on the light' }}
+    </button>
+  </nav>
 </main>
-<app-resume-bar [depth]="sheet.commonDepth()" (depthChange)="sheet.showAll($event)" />

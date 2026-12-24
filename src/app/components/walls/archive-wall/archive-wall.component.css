@@ -3,7 +3,7 @@
   height: 100%;
   align-content: center;
   padding: 0 8%;
-  background: theme('colors.wall');
+  background: theme('colors.slate');
 }
 
 .list {
@@ -20,7 +20,7 @@
 
 .text {
   margin-top: calc(var(--wall-unit) * 0.5);
-  color: theme('colors.graphite');
+  color: theme('colors.steel');
   font-size: calc(var(--wall-unit) * 1.9);
   line-height: 1.35;
 }

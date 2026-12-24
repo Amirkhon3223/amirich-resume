@@ -1,0 +1,68 @@
+:host {
+  @apply block;
+}
+
+.row {
+  @apply relative grid gap-x-6 py-2.5;
+  grid-template-columns: 6.5rem 1fr;
+}
+
+.row::before {
+  @apply absolute inset-y-2.5 -left-5 w-[3px] origin-top scale-y-0 bg-frost transition-transform duration-300;
+  content: '';
+}
+
+.is-active::before {
+  @apply scale-y-100;
+}
+
+.label,
+.details {
+  @apply text-[0.9375rem] leading-6 text-steel transition-colors duration-300;
+}
+
+.headline {
+  @apply font-medium leading-6;
+}
+
+.is-active .label,
+.is-active .details {
+  @apply text-frost;
+}
+
+.proof {
+  @apply mt-1 font-medium leading-6 text-signal;
+}
+
+@media (min-width: 1100px) and (max-height: 799px) {
+  .row {
+    @apply py-1;
+  }
+
+  .row::before {
+    @apply inset-y-1;
+  }
+}
+
+@media (max-width: 1099px) {
+  .row {
+    @apply gap-y-1 py-5;
+    grid-template-columns: 1fr;
+  }
+
+  .row::before {
+    @apply inset-y-5 -left-4;
+  }
+
+  .headline {
+    @apply text-lg;
+  }
+}
+
+@media print {
+  .label,
+  .details,
+  .proof {
+    @apply text-black;
+  }
+}

@@ -1,0 +1,21 @@
+@for (entry of entries; track entry.label) {
+  <section
+    #row
+    class="row"
+    [class.is-active]="shape() === entry.shape"
+    (pointerenter)="shape.set(entry.shape)"
+    (focusin)="shape.set(entry.shape)"
+    (click)="shape.set(entry.shape)"
+  >
+    <h2 class="label">{{ entry.label }}</h2>
+    <div>
+      <p class="headline"><app-rich-text [parts]="entry.headline" /></p>
+      @if (entry.details; as details) {
+        <p class="details"><app-rich-text [parts]="details" /></p>
+      }
+      @if (entry.proof; as proof) {
+        <p class="proof"><app-external-link [href]="proof.href!">{{ proof.text }}</app-external-link></p>
+      }
+    </div>
+  </section>
+}

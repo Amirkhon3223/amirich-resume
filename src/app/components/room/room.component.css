@@ -7,7 +7,7 @@
   position: fixed;
   inset: 0 0 var(--bar-height);
   overflow: hidden;
-  background: linear-gradient(theme('colors.ceiling') 60%, theme('colors.floor.far') 60%, theme('colors.floor.near'));
+  background: linear-gradient(theme('colors.coal') 60%, theme('colors.ink') 60%, theme('colors.slate'));
   perspective: calc(var(--room-radius) * 1.5);
   perspective-origin: 50% 46%;
   cursor: grab;

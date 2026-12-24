@@ -4,17 +4,15 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ink: '#15181a',
-        graphite: '#454d50',
-        steel: '#a9b1b4',
-        frost: '#f3f5f5',
-        wall: '#cfd6d9',
-        ceiling: '#e4e8ea',
-        floor: { far: '#aab3b7', near: '#d6dcde' },
-        signal: '#ff5a36',
+        ink: '#0c0e11',
+        coal: '#171a1f',
+        slate: '#262b32',
+        steel: '#939ba5',
+        frost: '#eceff2',
+        signal: '#62f0bb',
       },
       fontFamily: {
-        sans: ['"Hanken Grotesk"', '"Hanken Fallback"', 'system-ui', 'sans-serif'],
+        sans: ['"Mona Sans"', '"Mona Fallback"', 'system-ui', 'sans-serif'],
       },
     },
   },

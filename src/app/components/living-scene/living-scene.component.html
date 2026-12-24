@@ -1,0 +1,12 @@
+<img
+  #portrait
+  class="portrait"
+  [class.is-lit]="isLit()"
+  [class.is-hidden]="isRunning()"
+  src="/assets/images/portrait.webp"
+  width="543"
+  height="683"
+  alt="Portrait of Amirich Isomadinov"
+  fetchpriority="high"
+>
+<canvas #canvas class="canvas" [class.is-hidden]="!isRunning()" aria-hidden="true"></canvas>

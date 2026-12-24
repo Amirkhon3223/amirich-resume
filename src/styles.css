@@ -3,28 +3,19 @@
 @tailwind utilities;
 
 @font-face {
-  font-family: 'Hanken Grotesk';
-  font-weight: 100 900;
+  font-family: 'Mona Sans';
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
   font-display: optional;
-  src: url('/fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2');
+  src: url('/fonts/mona-sans-latin.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Hanken Fallback';
+  font-family: 'Mona Fallback';
   src: local('Arial'), local('Liberation Sans');
-  size-adjust: 99.7%;
-  ascent-override: 100.3%;
-  descent-override: 30.4%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: 'Hanken Fallback';
-  font-weight: 600 900;
-  src: local('Arial Bold'), local('Liberation Sans Bold');
-  size-adjust: 94.8%;
-  ascent-override: 105.5%;
-  descent-override: 32%;
+  size-adjust: 104%;
+  ascent-override: 104.8%;
+  descent-override: 30.8%;
   line-gap-override: 0%;
 }
 
@@ -52,11 +43,12 @@
   }
 
   html {
+    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
   }
 
   body {
-    @apply bg-ceiling font-sans text-[1.0625rem] text-ink;
+    @apply bg-ink font-sans text-[1.0625rem] text-frost;
   }
 
   :focus-visible {

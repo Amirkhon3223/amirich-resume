@@ -1,0 +1,30 @@
+:host {
+  @apply block overflow-hidden;
+}
+
+.portrait {
+  @apply absolute bottom-0 w-auto;
+  height: min(72%, 45vw);
+  right: 11vw;
+  filter: grayscale(1) brightness(0.8);
+}
+
+.is-lit {
+  filter: none;
+}
+
+.canvas {
+  @apply absolute inset-0 h-full w-full;
+}
+
+.is-hidden {
+  @apply opacity-0;
+}
+
+@media (max-width: 1099px) {
+  .portrait {
+    height: 84%;
+    right: 50%;
+    transform: translateX(50%);
+  }
+}

@@ -1,0 +1,65 @@
+.scene {
+  @apply fixed inset-0;
+}
+
+.sheet {
+  @apply relative flex min-h-[100svh] w-[46%] max-w-[44rem] flex-col justify-between gap-6 py-9 pl-12;
+}
+
+.name {
+  @apply text-[1.75rem] font-semibold leading-tight;
+  font-stretch: 120%;
+}
+
+.role {
+  @apply mt-1 text-steel;
+}
+
+.actions {
+  @apply flex flex-wrap gap-x-7;
+}
+
+.action {
+  @apply flex h-11 items-center gap-2.5 text-[0.9375rem] underline decoration-steel/60 decoration-1 underline-offset-4 hover:decoration-frost;
+}
+
+.key {
+  @apply rounded-md border border-steel/60 px-1.5 text-sm leading-6;
+}
+
+@media (min-width: 1100px) and (max-height: 799px) {
+  .sheet {
+    @apply gap-3 py-4;
+  }
+}
+
+@media (max-width: 1099px) {
+  .scene {
+    @apply sticky top-0 z-10 h-[42svh] bg-ink;
+  }
+
+  .sheet {
+    @apply w-full max-w-none pb-6 pl-6 pr-5 pt-6;
+  }
+}
+
+@media (hover: none) {
+  .key {
+    @apply hidden;
+  }
+}
+
+@media print {
+  .scene,
+  .actions {
+    @apply hidden;
+  }
+
+  .sheet {
+    @apply w-full max-w-none p-0 text-black;
+  }
+
+  .role {
+    @apply text-black;
+  }
+}
