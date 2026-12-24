@@ -1,17 +1,15 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { OfferingsService, Service } from '../../core/services/offerings.service';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Expertise } from '../../core/data/expertise.data';
+import { SectionComponent } from '../../shared/components/section/section.component';
 
 @Component({
   selector: 'app-services',
   standalone: true,
-  imports: [CommonModule],
+  imports: [SectionComponent],
   templateUrl: './services.component.html',
-  styleUrl: './services.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  host: { class: 'block bg-mist' },
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ServicesComponent {
-  private readonly offeringsService = inject(OfferingsService);
-
-  public readonly services: Service[] = this.offeringsService.getServices();
+  protected readonly expertise = Expertise;
 }

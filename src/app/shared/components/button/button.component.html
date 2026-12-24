@@ -1,0 +1,12 @@
+<a
+  [href]="href()"
+  [attr.target]="target()"
+  rel="noopener"
+  class="inline-flex min-h-12 items-center gap-2.5 whitespace-nowrap rounded-full px-6 font-medium transition-colors duration-200"
+  [class]="variantClasses()"
+>
+  @if (icon(); as name) {
+    <app-icon [name]="name" class="h-5 w-5" />
+  }
+  <ng-content />
+</a>

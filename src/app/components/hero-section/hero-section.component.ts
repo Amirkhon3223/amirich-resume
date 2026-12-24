@@ -1,17 +1,23 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { GeneralService, Social } from '../../core/services/general.service';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { SiteConfig } from '../../core/config/site.config';
+import { HeroWall } from '../../core/data/projects.data';
+import { ButtonComponent } from '../../shared/components/button/button.component';
+import { IconComponent } from '../../shared/components/icon/icon.component';
 
 @Component({
   selector: 'app-hero-section',
   standalone: true,
-  imports: [CommonModule],
+  imports: [ButtonComponent, IconComponent],
   templateUrl: './hero-section.component.html',
   styleUrl: './hero-section.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeroSectionComponent {
-  private readonly linkService = inject(GeneralService);
+  protected readonly site = SiteConfig;
+  protected readonly wallRows = HeroWall.map((images) => [...images, ...images]);
+  protected readonly isPaused = signal(false);
 
-  public readonly socialLinks: Social[] = this.linkService.getSocialLinksSync();
+  protected toggleMotion(): void {
+    this.isPaused.update((isPaused) => !isPaused);
+  }
 }

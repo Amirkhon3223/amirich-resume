@@ -1,4 +1,63 @@
-/* Hero section - minimal styles, most handled by Tailwind */
-:host {
-  display: block;
+.hero {
+  @apply relative flex flex-col lg:block;
+}
+
+.hero__content {
+  @apply relative z-10 pb-10 pt-12 lg:flex lg:min-h-[min(46rem,calc(100svh-5.5rem))] lg:flex-col lg:justify-center lg:py-16;
+}
+
+.hero__content > * {
+  @apply lg:max-w-[36%] xl:max-w-[27rem];
+}
+
+.hero__stage {
+  @apply relative h-[24rem] sm:h-[30rem] lg:absolute lg:inset-y-0 lg:left-[40%] xl:left-[38%] lg:right-0 lg:h-auto;
+}
+
+.hero__portrait {
+  @apply absolute bottom-0 left-1/2 h-[94%] w-auto max-w-none -translate-x-1/2 lg:h-[88%];
+  filter: drop-shadow(0 0 3rem rgb(16 38 120 / 0.55));
+}
+
+.hero__toggle {
+  @apply absolute bottom-4 right-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-accent-deep text-white transition-colors duration-200 hover:bg-ink motion-reduce:hidden;
+}
+
+.wall {
+  @apply absolute inset-0 flex flex-col justify-center gap-4 overflow-hidden lg:gap-6;
+}
+
+@screen lg {
+  .wall {
+    mask-image: linear-gradient(to right, transparent, #000 22%);
+  }
+}
+
+.wall__row {
+  @apply flex w-max;
+  animation: drift 70s linear infinite;
+}
+
+.wall__row:nth-child(even) {
+  animation-direction: reverse;
+}
+
+.wall--paused .wall__row {
+  animation-play-state: paused;
+}
+
+.wall__screen {
+  @apply mr-4 h-auto w-64 max-w-none rounded-xl sm:w-96 lg:mr-6 lg:w-[30rem] lg:rounded-2xl;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall__row {
+    animation: none;
+  }
 }
