@@ -1,0 +1,31 @@
+<div class="caption" [attr.aria-live]="camera.isTouring() ? 'off' : 'polite'">
+  <p class="title">
+    @if (caption().href; as href) {
+      <app-external-link [href]="href">{{ caption().title }}</app-external-link>
+    } @else {
+      {{ caption().title }}
+    }
+    @if (caption().note; as note) {
+      <span class="note">{{ note }}</span>
+    }
+  </p>
+  <p class="text">{{ caption().text }}</p>
+</div>
+
+<nav class="contacts" aria-label="Contacts">
+  @for (contact of contacts; track contact.href) {
+    <app-external-link [href]="contact.href">{{ contact.label }}</app-external-link>
+  }
+</nav>
+
+<app-room-plan class="plan" />
+
+<div class="turns">
+  @for (turn of turns; track turn.label) {
+    <button type="button" class="turn" [attr.aria-label]="turn.label" (click)="camera.turn(turn.steps)">
+      <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path [attr.d]="turn.arrow" />
+      </svg>
+    </button>
+  }
+</div>

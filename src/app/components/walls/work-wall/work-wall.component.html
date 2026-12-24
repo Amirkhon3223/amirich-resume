@@ -1,0 +1,21 @@
+<ng-template #screen>
+  @if (isLoaded()) {
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" [srcset]="work().image + '-phone.webp'" width="780" height="3400" />
+      <img [src]="work().image + '-desktop.webp'" alt="" width="1280" height="2400" fetchpriority="low" decoding="async" draggable="false" />
+    </picture>
+  }
+</ng-template>
+
+<h2 class="sr-only">{{ work().title }}</h2>
+<p class="sr-only">{{ work().description }}</p>
+
+<a class="screen" [href]="work().href" target="_blank" rel="noopener" draggable="false" [attr.aria-label]="'Open ' + work().title">
+  <ng-container [ngTemplateOutlet]="screen" />
+</a>
+
+<div class="reflection" aria-hidden="true">
+  <div class="screen screen--flipped">
+    <ng-container [ngTemplateOutlet]="screen" />
+  </div>
+</div>

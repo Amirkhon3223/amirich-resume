@@ -1,35 +1,13 @@
-import type { NavLinkInterface, SocialLinkInterface } from '../interfaces/shared/link.interfaces';
-
-const telegram: SocialLinkInterface = {
-  label: 'Telegram',
-  href: 'https://t.me/Amirichinvoker',
-  icon: 'telegram',
-};
+import type { LinkInterface } from '../interfaces/shared/link.interfaces';
 
 export const SiteConfig = {
   name: 'Amirich Isomadinov',
   fullName: 'Amirkhon Isomadinov',
-  role: 'Software engineer',
-  location: 'New York, USA',
-  company: { label: 'Amirich LLC', href: 'https://amirich.org' } satisfies NavLinkInterface,
-  telegram,
-  socials: [
-    telegram,
-    {
-      label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/amirkhon-isomadinov/',
-      icon: 'linkedin',
-    },
-    { label: 'GitHub', href: 'https://github.com/Amirkhon3223', icon: 'github' },
-    {
-      label: 'Instagram',
-      href: 'https://www.instagram.com/amirkhon.isomadinov/',
-      icon: 'instagram',
-    },
-  ] satisfies readonly SocialLinkInterface[],
-  navigation: [
-    { label: 'Work', href: '#work' },
-    { label: 'Services', href: '#services' },
-    { label: 'About', href: '#about' },
-  ] satisfies readonly NavLinkInterface[],
+  company: { label: 'Amirich LLC', href: 'https://amirich.org' } satisfies LinkInterface,
+  contacts: [
+    { label: 'Telegram', href: 'https://t.me/Amirichinvoker' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/amirkhon-isomadinov/' },
+    { label: 'GitHub', href: 'https://github.com/Amirkhon3223' },
+    { label: 'Instagram', href: 'https://www.instagram.com/amirkhon.isomadinov/' },
+  ] satisfies readonly LinkInterface[],
 } as const;

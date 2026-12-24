@@ -1,58 +1,47 @@
-@import '@fontsource-variable/onest/index.css';
+@import '@fontsource-variable/hanken-grotesk/wght.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@property --entry-angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
 @layer base {
+  :root {
+    --bar-height: 6.5rem;
+  }
+
+  @media (max-width: 1023px) {
+    :root {
+      --bar-height: 9rem;
+    }
+  }
+
+  @media (max-width: 639px) {
+    :root {
+      --bar-height: 10.25rem;
+    }
+  }
+
+  @media (min-width: 640px) and (max-height: 520px) {
+    :root {
+      --bar-height: 4rem;
+    }
+  }
+
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
     -webkit-font-smoothing: antialiased;
   }
 
   body {
-    @apply bg-white font-sans text-ink;
-  }
-
-  ::selection {
-    @apply bg-accent text-white;
+    @apply overflow-hidden overscroll-none bg-ceiling font-sans text-[1.0625rem] text-ink;
   }
 
   :focus-visible {
     @apply outline outline-2 outline-offset-4 outline-current;
-  }
-}
-
-@layer components {
-  .container-page {
-    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8;
-  }
-
-  .panel-accent {
-    @apply mx-2 overflow-hidden rounded-panel bg-accent text-white sm:mx-4;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(2.5rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
   }
 }

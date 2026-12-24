@@ -1,0 +1,13 @@
+<svg viewBox="-50 -50 100 100" class="h-full w-full">
+  @for (side of sides; track side.title; let i = $index) {
+    <g class="group cursor-pointer" (click)="camera.face(i)">
+      <title>{{ side.title }}</title>
+      <path [attr.d]="side.path" class="stroke-transparent" stroke-width="24" />
+      <path
+        [attr.d]="side.path"
+        stroke-width="6"
+        [class]="camera.activeIndex() === i ? 'stroke-signal' : 'stroke-steel/60 group-hover:stroke-frost'"
+      />
+    </g>
+  }
+</svg>

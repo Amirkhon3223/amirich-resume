@@ -1,9 +1,0 @@
-<section [id]="anchor()" [attr.aria-labelledby]="anchor() + '-heading'" class="container-page py-16 lg:py-24">
-  <header class="mb-10 max-w-2xl lg:mb-14">
-    <h2 [id]="anchor() + '-heading'" class="text-balance text-heading font-semibold">{{ heading() }}</h2>
-    @if (lead(); as text) {
-      <p class="mt-4 text-lg text-muted">{{ text }}</p>
-    }
-  </header>
-  <ng-content />
-</section>

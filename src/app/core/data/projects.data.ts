@@ -1,69 +1,61 @@
-import type {
-  FeaturedProjectInterface,
-  ProjectInterface,
-} from '../interfaces/project/project.interfaces';
+import type { ProjectInterface, WorkInterface } from '../interfaces/project/project.interfaces';
 
-const WORK_IMAGES = '/assets/images/work';
-
-export const FeaturedProjects: readonly FeaturedProjectInterface[] = [
+export const Works: readonly WorkInterface[] = [
   {
     title: 'LexFlow',
-    description: 'Legal practice management system with an AI assistant',
+    description: 'Practice management for solo attorneys, a product of Amirich LLC',
     href: 'https://lex-flow.com/',
-    layout: 'wide',
-    stack: ['Web application', 'AI'],
-    desktopImage: `${WORK_IMAGES}/lexflow`,
+    image: '/assets/images/work/lexflow',
+    tone: '#f6f6f9',
+    stack: 'Web app, AI',
   },
   {
     title: 'Central Park City Tours',
-    description: 'Carriage and bike tour booking with online payments and an admin panel',
+    description: 'Carriage and bike tours with booking, Stripe payments and an admin panel',
     href: 'https://centralparkcitytours.com/',
-    layout: 'desktop',
-    stack: ['React', 'Go', 'SQLite', 'Stripe'],
-    desktopImage: `${WORK_IMAGES}/central-park-tours`,
-    phoneImage: `${WORK_IMAGES}/central-park-tours`,
+    image: '/assets/images/work/central-park-tours',
+    tone: '#333028',
+    stack: 'React, Go, SQLite',
   },
   {
-    title: 'New York Bike Rentals',
-    description: 'Bike, e-bike and scooter rental site with online booking',
-    href: 'https://newyorkbikerentals.com/',
-    layout: 'phone',
-    stack: ['React', 'TypeScript', 'Zustand'],
-    phoneImage: `${WORK_IMAGES}/new-york-bike-rentals`,
+    title: 'NYIEB',
+    description: 'English and business school near Penn Station, with online applications',
+    href: 'https://nyieb.edu/',
+    image: '/assets/images/work/nyieb',
+    tone: '#8a8e8a',
+    stack: 'React, TypeScript, Node.js',
   },
   {
     title: 'Meridian Moving',
-    description: 'Moving company site that sends quote requests straight to the CRM',
+    description: 'Movers in the Toronto area. Ten languages, and quotes land in the CRM',
     href: 'https://meridianmoving.ca/',
-    layout: 'phone',
-    stack: ['React', 'i18next', 'CRM'],
-    phoneImage: `${WORK_IMAGES}/meridian`,
-  },
-  {
-    title: 'New York Institute of English and Business',
-    description: 'School site with programs, admissions and online applications',
-    href: 'https://nyieb.edu/',
-    layout: 'desktop',
-    stack: ['React', 'TypeScript', 'Node.js'],
-    desktopImage: `${WORK_IMAGES}/nyieb`,
-    phoneImage: `${WORK_IMAGES}/nyieb`,
+    image: '/assets/images/work/meridian',
+    tone: '#9ea2b4',
+    stack: 'React, i18next',
   },
   {
     title: 'Nick of All Trades',
-    description: 'Contractor site with services, portfolio and estimate requests',
+    description: 'Remodels, decks and roofs in York, Pennsylvania',
     href: 'https://nickofalltradesllc.com/',
-    layout: 'desktop',
-    stack: ['React', 'Node.js', 'Docker'],
-    desktopImage: `${WORK_IMAGES}/nick`,
-    phoneImage: `${WORK_IMAGES}/nick`,
+    image: '/assets/images/work/nick',
+    tone: '#d3d0cb',
+    stack: 'React, Node.js, Docker',
+  },
+  {
+    title: 'New York Bike Rentals',
+    description: 'Bikes, e-bikes and scooters two blocks from Central Park',
+    href: 'https://newyorkbikerentals.com/',
+    image: '/assets/images/work/new-york-bike-rentals',
+    tone: '#959a94',
+    stack: 'React, TypeScript, Zustand',
   },
   {
     title: 'DR Lab',
-    description: 'Mobile auto diagnostics and repair in Brooklyn and Staten Island',
+    description: 'A van that diagnoses and repairs cars in Brooklyn and Staten Island',
     href: 'https://drny.us/',
-    layout: 'phone',
-    stack: ['React', 'TypeScript'],
-    phoneImage: `${WORK_IMAGES}/dr-lab`,
+    image: '/assets/images/work/dr-lab',
+    tone: '#e4e6ec',
+    stack: 'React, TypeScript',
   },
 ];
 
@@ -118,11 +110,4 @@ export const MoreProjects: readonly ProjectInterface[] = [
     description: 'Creative studio, comics publishing',
     href: 'https://amirkhon3223.github.io/oogway_comics/',
   },
-];
-
-const wallImage = (name: string): string => `${WORK_IMAGES}/${name}-640.webp`;
-
-export const HeroWall: readonly (readonly string[])[] = [
-  ['nick', 'central-park-tours', 'lexflow', 'nyieb'].map(wallImage),
-  ['meridian', 'dr-lab', 'oogway', 'central-park-tours'].map(wallImage),
 ];
