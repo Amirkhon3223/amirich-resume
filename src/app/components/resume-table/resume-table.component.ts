@@ -18,8 +18,10 @@ import { RichTextComponent } from '../../shared/rich-text/rich-text.component';
 
 const CUE_SECONDS = 6;
 
+const actOf = (cue: SceneCueType): string => cue.split(':')[0];
+
 const cuesOf = ({ cue, headline, details = [] }: ResumeEntryInterface): readonly SceneCueType[] => [
-  ...new Set([cue, ...[...headline, ...details].flatMap((part) => part.cue ?? [])]),
+  ...new Set([cue, ...[...headline, ...details].flatMap((part) => (part.href && part.cue) || [])]),
 ];
 
 @Component({
@@ -34,7 +36,7 @@ export class ResumeTableComponent {
   public readonly cue = model.required<SceneCueType>();
 
   protected readonly entries = ResumeEntries;
-  protected readonly activeEntry = computed(() => this.entries.find((entry) => cuesOf(entry).includes(this.cue())));
+  protected readonly activeEntry = computed(() => this.entries.find((entry) => cuesOf(entry).map(actOf).includes(actOf(this.cue()))));
 
   private readonly rows = viewChildren(ListRowComponent, { read: ElementRef<HTMLElement> });
 

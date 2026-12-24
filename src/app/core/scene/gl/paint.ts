@@ -22,3 +22,10 @@ export const fillLine = (
   context.textBaseline = 'middle';
   context.fillText(text, x, y);
 };
+
+export const loadImage = async (source: string): Promise<HTMLImageElement> => {
+  const image = new Image();
+  image.src = source;
+  await image.decode();
+  return image;
+};

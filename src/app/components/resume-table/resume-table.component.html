@@ -12,6 +12,12 @@
         @if (entry.details; as details) {
           <p class="details"><app-rich-text [parts]="details" (cueChange)="cue.set($event ?? entry.cue)" /></p>
         }
+        @for (group of entry.groups; track group.label) {
+          <p class="details">
+            <span class="group">{{ group.label }}</span>
+            <app-rich-text [parts]="group.parts" (cueChange)="cue.set($event ?? entry.cue)" />
+          </p>
+        }
         @if (entry.action; as action) {
           <p class="action"><app-rich-text [parts]="[action]" /></p>
         }

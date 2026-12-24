@@ -21,10 +21,6 @@
   color: var(--row-tone);
 }
 
-.more {
-  @apply mt-4 grid gap-x-8 gap-y-4 text-[0.9375rem] leading-6 sm:grid-cols-2;
-}
-
 @media (max-width: 1099px) {
   .back {
     @apply fixed left-4 top-4 z-20;

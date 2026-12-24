@@ -17,7 +17,7 @@ import { PortraitAct } from './acts/portrait.act';
 import { ScreensAct } from './acts/screens.act';
 import { SwarmAct } from './acts/swarm.act';
 import { WorksAct } from './acts/works.act';
-import { GreetingGlyphs, ToolGlyphs } from './glyphs';
+import { GreetingGlyphs, SkillGlyphs, SkillSlides } from './glyphs';
 import { Starfield } from './starfield';
 
 const STILL_AGE = 2;
@@ -75,11 +75,11 @@ export class SceneRenderer {
     this.active = home;
     this.factories = {
       portrait: () => new PortraitAct(gl, portrait),
-      rocket: () => new RocketAct(gl),
+      rocket: () => new RocketAct(gl, onLoad),
       screens: () => new ScreensAct(gl),
       emblem: () => new EmblemAct(gl),
       city: () => new CityAct(gl),
-      tools: () => new SwarmAct(gl, ToolGlyphs),
+      tools: () => new SwarmAct(gl, SkillGlyphs, SkillSlides),
       greetings: () => new SwarmAct(gl, GreetingGlyphs),
       desk: () => new DeskAct(gl),
       plane: () => new PlaneAct(gl),

@@ -3,6 +3,7 @@ import type { SceneActInterface, SceneFrameInterface } from '../../interfaces/sc
 import type { UniformType } from '../../interfaces/scene/scene.type';
 import { FRAGMENT_HEAD, VERTEX_HEAD } from '../gl/glsl';
 import { Mesh } from '../gl/mesh';
+import { loadImage } from '../gl/paint';
 import { Program } from '../gl/program';
 import { createSolid, slab } from '../gl/solid';
 import { Texture } from '../gl/texture';
@@ -160,13 +161,6 @@ void main() {
   outColor = vec4(color * falloff * falloff * 0.42 * uPresence * (1.0 + uLight * 0.6) + grain() * 0.012 * falloff, 0.0);
 }`;
 
-const loadTexture = async (gl: WebGL2RenderingContext, source: string): Promise<Texture> => {
-  const image = new Image();
-  image.src = source;
-  await image.decode();
-  return new Texture(gl, image);
-};
-
 export class WorksAct implements SceneActInterface {
   private readonly screenProgram: Program;
   private readonly rimProgram: Program;
@@ -293,7 +287,7 @@ export class WorksAct implements SceneActInterface {
 
     this.loading.add(index);
     const textures = await Promise.all(
-      DEVICES.map(({ name }) => loadTexture(this.gl, `${Works[index].image}-${name}.webp`)),
+      DEVICES.map(async ({ name }) => new Texture(this.gl, await loadImage(`${Works[index].image}-${name}.webp`))),
     );
     this.loading.delete(index);
     this.loaded.set(index, { index, textures });

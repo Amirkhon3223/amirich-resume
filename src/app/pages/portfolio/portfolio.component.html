@@ -27,16 +27,4 @@
       </app-list-row>
     }
   </div>
-
-  <section>
-    <h2 class="font-medium">More projects</h2>
-    <ul class="more">
-      @for (project of moreProjects; track project.href) {
-        <li>
-          <app-external-link [href]="project.href">{{ project.title }}</app-external-link>
-          <p class="text-steel">{{ project.description }}</p>
-        </li>
-      }
-    </ul>
-  </section>
 </app-stage-layout>

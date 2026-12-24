@@ -1,3 +1,5 @@
+import type { SkillIcons } from '../../data/skill-icons.data';
+
 export type SceneActType =
   | 'portrait'
   | 'rocket'
@@ -13,7 +15,24 @@ export type SceneActType =
   | 'contributions'
   | 'camera';
 
-export type SceneCueType = SceneActType | `city:${string}` | `works:${string}`;
+export type SkillGlyphType =
+  | keyof typeof SkillIcons
+  | 'accounts'
+  | 'agile'
+  | 'components'
+  | 'iiko'
+  | 'leadership'
+  | 'pipeline'
+  | 'relations'
+  | 'responsive'
+  | 'rest'
+  | 'review'
+  | 'rkeeper'
+  | 'roles'
+  | 'sockets'
+  | 'tests';
+
+export type SceneCueType = SceneActType | `city:${string}` | `works:${string}` | `tools:${SkillGlyphType}`;
 
 export type CityType = 'newYork' | 'toronto';
 

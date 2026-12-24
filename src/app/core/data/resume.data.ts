@@ -1,7 +1,8 @@
 import { SiteConfig } from '../config/site.config';
-import type { ResumeEntryInterface } from '../interfaces/resume/resume.interfaces';
+import type { ResumeEntryInterface, ResumePartInterface, SkillInterface } from '../interfaces/resume/resume.interfaces';
 import type { SceneCueType } from '../interfaces/scene/scene.type';
 import { WorkLinks } from './projects.data';
+import { SkillGroups, TopSkills } from './skills.data';
 
 const { company, contacts } = SiteConfig;
 
@@ -15,6 +16,11 @@ const ContactCues: readonly (readonly [contact: keyof typeof contacts, cue: Scen
   ['gitHub', 'contributions'],
   ['instagram', 'camera'],
 ];
+
+const listed = (parts: readonly ResumePartInterface[]): readonly ResumePartInterface[] =>
+  parts.flatMap((part, index) => (index ? [{ text: ', ' }, part] : [part]));
+
+const partOf = ({ name, glyph }: SkillInterface): ResumePartInterface => ({ text: name, cue: `tools:${glyph}` });
 
 export const ResumeEntries: readonly ResumeEntryInterface[] = [
   {
@@ -62,14 +68,14 @@ export const ResumeEntries: readonly ResumeEntryInterface[] = [
   {
     label: 'Portfolio',
     cue: 'works',
-    headline: [{ text: 'Seven websites, on a computer and on a phone' }],
+    headline: [{ text: 'Thirteen websites, on a computer and on a phone' }],
     action: { text: 'Open the portfolio', route: '/portfolio' },
   },
   {
     label: 'Skills',
     cue: 'tools',
-    headline: [{ text: 'Angular, React, TypeScript, Go' }],
-    details: [{ text: 'RxJS, NgRx, Redux, Tailwind, Node.js, Python, REST, GraphQL, Docker, CI/CD.' }],
+    headline: listed(TopSkills.map(partOf)),
+    groups: SkillGroups.map(({ label, skills }) => ({ label, parts: listed(skills.map(partOf)) })),
   },
   {
     label: 'Languages',
@@ -84,9 +90,6 @@ export const ResumeEntries: readonly ResumeEntryInterface[] = [
   {
     label: 'Contact',
     cue: 'plane',
-    headline: ContactCues.flatMap(([name, cue], index) => [
-      ...(index ? [{ text: ', ' }] : []),
-      { text: contacts[name].label, href: contacts[name].href, cue },
-    ]),
+    headline: listed(ContactCues.map(([name, cue]) => ({ text: contacts[name].label, href: contacts[name].href, cue }))),
   },
 ];

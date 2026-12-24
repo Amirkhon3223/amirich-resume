@@ -17,6 +17,10 @@
   @apply font-medium leading-6;
 }
 
+.group {
+  @apply mr-1.5 font-medium text-steel;
+}
+
 .action {
   @apply mt-1 font-medium leading-6 text-signal;
 }
@@ -33,7 +37,8 @@
 }
 
 @media print {
-  .action {
+  .action,
+  .group {
     @apply text-black;
   }
 }

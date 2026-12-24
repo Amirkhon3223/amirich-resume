@@ -1,4 +1,4 @@
-import type { ProjectInterface, WorkInterface } from '../interfaces/project/project.interfaces';
+import type { WorkInterface } from '../interfaces/project/project.interfaces';
 
 export const WorkLinks = {
   lexFlow: 'https://lex-flow.com/',
@@ -58,57 +58,46 @@ export const Works: readonly WorkInterface[] = [
     image: '/assets/images/work/dr-lab',
     stack: 'React, TypeScript',
   },
-];
-
-export const MoreProjects: readonly ProjectInterface[] = [
   {
     title: 'HypeInNYC',
-    description: 'Public site, CRM and Go API',
+    description: 'Marketing agency website with its own CRM: contracts, invoices and bookings',
     href: 'https://hypeinnyc.com/',
+    image: '/assets/images/work/hypeinnyc',
+    stack: 'Angular, Go, PostgreSQL',
   },
   {
     title: 'Oogway Comics',
     description: 'Tajikistan’s first independent comic publishing house',
     href: WorkLinks.oogwayComics,
+    image: '/assets/images/work/oogway-comics',
+    stack: 'Tilda',
   },
   {
     title: 'Prime Drive Auto Body',
-    description: 'Auto body repair and painting service',
+    description: 'Auto body repair and painting in Brooklyn',
     href: 'https://prime-drive.netlify.app/',
-  },
-  {
-    title: 'IkiTaxi',
-    description: 'Taxi and logistics services',
-    href: 'https://iki.taxi/',
-  },
-  {
-    title: 'Brooklyn Cosmetology',
-    description: 'Cosmetology services landing page',
-    href: 'https://brooklyn-casmetolog.netlify.app/',
+    image: '/assets/images/work/prime-drive',
+    stack: 'React',
   },
   {
     title: 'NGO Art-Activism',
     description: 'Digital gallery of the Art-Activism project',
     href: 'https://tut-gallery.tilda.ws/',
+    image: '/assets/images/work/art-activism',
+    stack: 'Tilda',
   },
   {
     title: 'Ustuvor',
     description: 'Furniture workshop',
     href: 'https://ustuvor.netlify.app/',
-  },
-  {
-    title: 'Job portal',
-    description: 'Vacancies site',
-    href: 'https://job.karimov.group/',
-  },
-  {
-    title: 'Job admin panel',
-    description: 'Admin panel for the job portal',
-    href: 'https://github.com/Amirkhon3223/jobAdmin',
+    image: '/assets/images/work/ustuvor',
+    stack: 'Angular',
   },
   {
     title: 'Oogway Comics, first version',
-    description: 'Creative studio, comics publishing',
+    description: 'Comicverse, a parallax page with nine comics',
     href: 'https://amirkhon3223.github.io/oogway_comics/',
+    image: '/assets/images/work/oogway-comics-first',
+    stack: 'HTML, CSS, GSAP',
   },
 ];

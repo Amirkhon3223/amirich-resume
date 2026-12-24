@@ -1,7 +1,7 @@
 import type { SceneActInterface, SceneFrameInterface } from '../../interfaces/scene/scene.interfaces';
 import { FRAGMENT_HEAD, VERTEX_HEAD } from '../gl/glsl';
 import { Mesh } from '../gl/mesh';
-import { fillLine, paintCanvas } from '../gl/paint';
+import { fillLine, loadImage, paintCanvas } from '../gl/paint';
 import { Program } from '../gl/program';
 import { paintPuff } from '../gl/puff';
 import { box, createSolid, lathe } from '../gl/solid';
@@ -18,6 +18,8 @@ const PAD_PUFFS = 110;
 const TRAIL_PUFFS = 80;
 const NOSE_RINGS = 18;
 const WRAPPED = -1;
+const LOGO = '/assets/images/oogway-comics-logo.webp';
+const LOGO_HEIGHT = 270;
 
 const LAUNCH = `
 float altitudeAt(float age) {
@@ -249,7 +251,7 @@ void main() {
   outColor = vec4(vec3(0.76, 0.86, 1.0) * bell(vAcross * 1.6) * vPower * uPresence, 0.0);
 }`;
 
-const paintSkin = (): HTMLCanvasElement =>
+const paintSkin = (logo?: HTMLImageElement): HTMLCanvasElement =>
   paintCanvas(SKIN.width, SKIN.height, (context) => {
     const { width, height } = SKIN;
     context.fillStyle = '#e9edf2';
@@ -271,11 +273,18 @@ const paintSkin = (): HTMLCanvasElement =>
     context.fillRect(0, 552, width, 14);
     context.fillRect(0, height - 172, width, 14);
 
+    const logoWidth = logo ? (LOGO_HEIGHT * logo.width) / logo.height : 0;
+
+    if (logo) {
+      context.drawImage(logo, (width - logoWidth) / 2, 640, logoWidth, LOGO_HEIGHT);
+    }
+
     context.save();
-    context.translate(width / 2, 1215);
+    context.translate(width / 2, 1395);
     context.rotate(-Math.PI / 2);
     context.fillStyle = '#10141b';
-    fillLine(context, 'OOGWAY COMICS', { x: 0, y: 0, width: 1210, size: 230, weight: '800 condensed' });
+    fillLine(context, 'OOGWAY COMICS', { x: 0, y: -42, width: 830, size: 190, weight: '800 condensed' });
+    fillLine(context, 'NASA SPACE APPS 2023 GLOBAL WINNER', { x: 0, y: 78, width: 830, size: 62, weight: 700 });
     context.restore();
   });
 
@@ -367,10 +376,13 @@ export class RocketAct implements SceneActInterface {
   private readonly padPuffs: Mesh;
   private readonly trailPuffs: Mesh;
   private readonly streaks: Mesh;
-  private readonly skin: Texture;
+  private skin: Texture;
   private readonly puff: Texture;
 
-  constructor(private readonly gl: WebGL2RenderingContext) {
+  constructor(
+    private readonly gl: WebGL2RenderingContext,
+    private readonly onLoad: () => void,
+  ) {
     const instanced = (size: number, data: Float32Array): Mesh =>
       new Mesh(gl, gl.TRIANGLE_STRIP, [Mesh.corners, { size, data, isPerInstance: true }]);
 
@@ -391,6 +403,7 @@ export class RocketAct implements SceneActInterface {
     this.streaks = instanced(4, randomValues(90 * 4));
     this.skin = new Texture(gl, paintSkin());
     this.puff = new Texture(gl, paintPuff());
+    this.addLogo();
   }
 
   public draw({ uniforms, age }: SceneFrameInterface): void {
@@ -420,6 +433,13 @@ export class RocketAct implements SceneActInterface {
       this.puffProgram.use({ ...uniforms, uIsTrail: 0 });
       this.padPuffs.draw();
     }
+  }
+
+  private async addLogo(): Promise<void> {
+    const skin = paintSkin(await loadImage(LOGO));
+    this.skin.dispose();
+    this.skin = new Texture(this.gl, skin);
+    this.onLoad();
   }
 
   private drawSolid(mesh: Mesh, uniforms: SceneFrameInterface['uniforms']): void {
